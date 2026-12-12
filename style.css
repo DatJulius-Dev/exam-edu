@@ -1,0 +1,10 @@
+.stMainBlockContainer{padding-top:2.2rem;max-width:1240px}
+h1,h2,h3{letter-spacing:-.035em}
+.hero{background:linear-gradient(110deg,#102f45,#076c66);border-radius:20px;padding:26px 30px;margin-bottom:20px;color:white}
+.hero b{display:block;font-size:29px;line-height:1.4;letter-spacing:-1px}
+.hero span{color:#a8f3db;font-size:12px;font-weight:700;letter-spacing:2px}
+.hero p{margin:5px 0 0;color:#e1f2f4}
+.sheet{padding:16px 20px;border:1px solid #dae6ea;background:white;border-radius:12px;margin-bottom:8px;overflow-wrap:anywhere}
+.sheet aside{background:#eff8f7;padding:12px;margin-bottom:10px}
+div[data-testid="stMetric"]{background:#edf5f6;border-radius:14px;padding:12px 18px}
+.stButton button,.stDownloadButton button{border-radius:10px}

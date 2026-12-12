@@ -1,0 +1,886 @@
+[
+  {
+    "id": "EX_ANH12_1201",
+    "title": "Kiểm tra Giữa kỳ I — Tiếng Anh 12 (Mã đề 1201 - THPT Tân Trụ)",
+    "subject": "Tiếng Anh 12",
+    "durationMinutes": 45,
+    "classIds": [
+      "CLS_12A1",
+      "CLS_12A2"
+    ],
+    "creatorId": "USR_GV001",
+    "createdBy": "giaovien",
+    "creatorName": "Thầy Lê Hoàng Nam",
+    "status": "OPEN",
+    "listeningScript": "",
+    "createdAt": "2026-11-07",
+    "items": [
+      {
+        "id": "Q_A12_01",
+        "examId": "EX_ANH12_1201",
+        "type": "mcq",
+        "points": 0.5,
+        "passage": "Read the following article and mark the letter A, B, C or D:\nGO GREEN, BUILD THE FUTURE!\nJoin us in creating a cleaner, greener world with \"Earth Alliance\", a sustainable initiative (1) _______ to protect our planet. We’re dedicated to reducing waste, conserving energy, and (2) _______ eco-friendly solutions that make a real impact.\nBy choosing a (3) _______, planting trees, or supporting recycling efforts, you’re not just helping the environment – you’re shaping a healthier future for generations to come. Every small action counts, and together, we can (4) _______ a difference.\nLet’s work together to turn sustainability (5) _______ a way of life. Take (6) _______ today for a better tomorrow!",
+        "content": "Question 1: Choose the best option that fits blank (1) in the \"GO GREEN, BUILD THE FUTURE!\" article:",
+        "options": [
+          "designed",
+          "which designed",
+          "was designed",
+          "designing"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Rút gọn mệnh đề quan hệ dạng bị động (Past Participle): \"a sustainable initiative [which was] designed to protect our planet\".",
+        "groupId": "EN-12_01"
+      },
+      {
+        "id": "Q_A12_02",
+        "examId": "EX_ANH12_1201",
+        "type": "mcq",
+        "points": 0.5,
+        "content": "Question 2: Choose the best option that fits blank (2) (\"reducing waste, conserving energy, and (2) _______ eco-friendly solutions\"):",
+        "options": [
+          "promoted",
+          "to promote",
+          "promoting",
+          "promote"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Cấu trúc song song (Parallelism) sau giới từ \"to\": reducing..., conserving..., and promoting...",
+        "groupId": "EN-12_01",
+        "passage": "Read the following article and mark the letter A, B, C or D:\nGO GREEN, BUILD THE FUTURE!\nJoin us in creating a cleaner, greener world with \"Earth Alliance\", a sustainable initiative (1) _______ to protect our planet. We’re dedicated to reducing waste, conserving energy, and (2) _______ eco-friendly solutions that make a real impact.\nBy choosing a (3) _______, planting trees, or supporting recycling efforts, you’re not just helping the environment – you’re shaping a healthier future for generations to come. Every small action counts, and together, we can (4) _______ a difference.\nLet’s work together to turn sustainability (5) _______ a way of life. Take (6) _______ today for a better tomorrow!"
+      },
+      {
+        "id": "Q_A12_03",
+        "examId": "EX_ANH12_1201",
+        "type": "mcq",
+        "points": 0.5,
+        "content": "Question 3: Choose the correct word order that fits blank (3) (\"By choosing a (3) _______\"):",
+        "options": [
+          "green energy option",
+          "energy green option",
+          "option green energy",
+          "green option energy"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Cụm danh từ ghép đúng trật tự: green energy (năng lượng xanh) + option (lựa chọn) -> green energy option.",
+        "groupId": "EN-12_01",
+        "passage": "Read the following article and mark the letter A, B, C or D:\nGO GREEN, BUILD THE FUTURE!\nJoin us in creating a cleaner, greener world with \"Earth Alliance\", a sustainable initiative (1) _______ to protect our planet. We’re dedicated to reducing waste, conserving energy, and (2) _______ eco-friendly solutions that make a real impact.\nBy choosing a (3) _______, planting trees, or supporting recycling efforts, you’re not just helping the environment – you’re shaping a healthier future for generations to come. Every small action counts, and together, we can (4) _______ a difference.\nLet’s work together to turn sustainability (5) _______ a way of life. Take (6) _______ today for a better tomorrow!"
+      },
+      {
+        "id": "Q_A12_04",
+        "examId": "EX_ANH12_1201",
+        "type": "mcq",
+        "points": 0.5,
+        "content": "Question 4: Choose the best verb that fits blank (4) (\"together, we can (4) _______ a difference\"):",
+        "options": [
+          "take",
+          "do",
+          "make",
+          "have"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Cụm từ cố định (Collocation): make a difference (tạo nên sự khác biệt).",
+        "groupId": "EN-12_01",
+        "passage": "Read the following article and mark the letter A, B, C or D:\nGO GREEN, BUILD THE FUTURE!\nJoin us in creating a cleaner, greener world with \"Earth Alliance\", a sustainable initiative (1) _______ to protect our planet. We’re dedicated to reducing waste, conserving energy, and (2) _______ eco-friendly solutions that make a real impact.\nBy choosing a (3) _______, planting trees, or supporting recycling efforts, you’re not just helping the environment – you’re shaping a healthier future for generations to come. Every small action counts, and together, we can (4) _______ a difference.\nLet’s work together to turn sustainability (5) _______ a way of life. Take (6) _______ today for a better tomorrow!"
+      },
+      {
+        "id": "Q_A12_05",
+        "examId": "EX_ANH12_1201",
+        "type": "mcq",
+        "points": 0.5,
+        "content": "Question 5: Choose the best preposition that fits blank (5) (\"turn sustainability (5) _______ a way of life\"):",
+        "options": [
+          "to",
+          "of",
+          "into",
+          "for"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Cụm động từ: turn something into something (biến cái gì thành cái gì).",
+        "groupId": "EN-12_01",
+        "passage": "Read the following article and mark the letter A, B, C or D:\nGO GREEN, BUILD THE FUTURE!\nJoin us in creating a cleaner, greener world with \"Earth Alliance\", a sustainable initiative (1) _______ to protect our planet. We’re dedicated to reducing waste, conserving energy, and (2) _______ eco-friendly solutions that make a real impact.\nBy choosing a (3) _______, planting trees, or supporting recycling efforts, you’re not just helping the environment – you’re shaping a healthier future for generations to come. Every small action counts, and together, we can (4) _______ a difference.\nLet’s work together to turn sustainability (5) _______ a way of life. Take (6) _______ today for a better tomorrow!"
+      },
+      {
+        "id": "Q_A12_06",
+        "examId": "EX_ANH12_1201",
+        "type": "mcq",
+        "points": 0.5,
+        "content": "Question 6: Choose the correct word form that fits blank (6) (\"Take (6) _______ today for a better tomorrow!\"):",
+        "options": [
+          "act",
+          "actively",
+          "active",
+          "action"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Cụm từ cố định: take action (hành động).",
+        "groupId": "EN-12_01",
+        "passage": "Read the following article and mark the letter A, B, C or D:\nGO GREEN, BUILD THE FUTURE!\nJoin us in creating a cleaner, greener world with \"Earth Alliance\", a sustainable initiative (1) _______ to protect our planet. We’re dedicated to reducing waste, conserving energy, and (2) _______ eco-friendly solutions that make a real impact.\nBy choosing a (3) _______, planting trees, or supporting recycling efforts, you’re not just helping the environment – you’re shaping a healthier future for generations to come. Every small action counts, and together, we can (4) _______ a difference.\nLet’s work together to turn sustainability (5) _______ a way of life. Take (6) _______ today for a better tomorrow!"
+      },
+      {
+        "id": "Q_A12_07",
+        "examId": "EX_ANH12_1201",
+        "type": "mcq",
+        "points": 0.5,
+        "passage": "Read the following article:\nThere are many things you can do (7)_______ an eco-friendly person.\n- Turning off your appliances when they are not in use: This is one of the easiest ways to save energy and reduce the (8)_______ of carbon footprint. It also helps (9)_______ energy bills.\n- Cutting down on plastic use: This really helps (10)_______ environment because it takes many years for plastic waste to break down. Bring a reusable bag and your own refillable bottle (11)_______ buying bottled water.\n- Recycling as much as possible: This protects (12)_______ resources such as water and trees.",
+        "content": "Question 7: There are many things you can do (7)_______ an eco-friendly person.",
+        "options": [
+          "to become",
+          "became",
+          "becoming",
+          "become"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Dùng động từ nguyên mẫu có \"to\" (to become) để chỉ mục đích.",
+        "groupId": "EN-12_07"
+      },
+      {
+        "id": "Q_A12_08",
+        "examId": "EX_ANH12_1201",
+        "type": "mcq",
+        "points": 0.5,
+        "content": "Question 8: ...save energy and reduce the (8)_______ of carbon footprint.",
+        "options": [
+          "quantity",
+          "number",
+          "level",
+          "amount"
+        ],
+        "correctAnswer": 3,
+        "explanation": "the amount of + danh từ không đếm được (carbon footprint / khí thải carbon).",
+        "groupId": "EN-12_07",
+        "passage": "Read the following article:\nThere are many things you can do (7)_______ an eco-friendly person.\n- Turning off your appliances when they are not in use: This is one of the easiest ways to save energy and reduce the (8)_______ of carbon footprint. It also helps (9)_______ energy bills.\n- Cutting down on plastic use: This really helps (10)_______ environment because it takes many years for plastic waste to break down. Bring a reusable bag and your own refillable bottle (11)_______ buying bottled water.\n- Recycling as much as possible: This protects (12)_______ resources such as water and trees."
+      },
+      {
+        "id": "Q_A12_11",
+        "examId": "EX_ANH12_1201",
+        "type": "mcq",
+        "points": 0.5,
+        "content": "Question 11: Bring a reusable bag when you go shopping, and your own refillable bottle (11)_______ buying bottled water.",
+        "options": [
+          "because of",
+          "regardless of",
+          "despite",
+          "instead of"
+        ],
+        "correctAnswer": 3,
+        "explanation": "instead of + V-ing: thay vì mua nước đóng chai.",
+        "groupId": "EN-12_07",
+        "passage": "Read the following article:\nThere are many things you can do (7)_______ an eco-friendly person.\n- Turning off your appliances when they are not in use: This is one of the easiest ways to save energy and reduce the (8)_______ of carbon footprint. It also helps (9)_______ energy bills.\n- Cutting down on plastic use: This really helps (10)_______ environment because it takes many years for plastic waste to break down. Bring a reusable bag and your own refillable bottle (11)_______ buying bottled water.\n- Recycling as much as possible: This protects (12)_______ resources such as water and trees."
+      },
+      {
+        "id": "Q_A12_13",
+        "examId": "EX_ANH12_1201",
+        "type": "mcq",
+        "points": 1,
+        "content": "Question 13: Mark the best arrangement of sentences:\na. Secondly, it’s a good idea that you try to cook traditional food frequently.\nb. Here are two main ways to maintain your cultural identity in a new culture.\nc. Staying connected with your family and friends helps you to feel part of your native culture.\nd. You should also remember to make mealtimes special and important occasions.\ne. Firstly, keep in touch with people you know back home.",
+        "options": [
+          "b – e – c – a – d",
+          "b – e – d – a – c",
+          "b – a – e – d – c",
+          "c – a – d – e – b"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Câu chủ đề (b) giới thiệu 2 cách -> Firstly (e) + giải thích (c) -> Secondly (a) + mở rộng bữa ăn (d)."
+      },
+      {
+        "id": "Q_A12_18",
+        "examId": "EX_ANH12_1201",
+        "type": "mcq",
+        "points": 1,
+        "passage": "Read the passage about Steve Jobs:\nSteve Jobs, born on February 24, 1955, in San Francisco, California, was one of the most influential innovators in modern technology. In 1976, Jobs co-founded Apple with Steve Wozniak and Ronald Wayne in his garage. Their first big success, the Apple II, helped make personal computers popular. Jobs’s belief that technology should be both powerful and beautiful became Apple’s guiding principle.\nAfter leaving Apple in 1985, Jobs founded NeXT, a company that developed advanced computers for businesses and education. When Jobs returned to Apple in 1997, the company was near collapse. He led it to success again with products like the iMac, iPod, iPhone, and iPad.\nSteve Jobs passed away on October 5, 2011, but his creative vision and passion continue to inspire millions around the world.",
+        "content": "Question 18: The word \"<b><u>inspire</u></b>\" in the passage is OPPOSITE in meaning to _______",
+        "options": [
+          "discourage",
+          "captivate",
+          "persuade",
+          "celebrate"
+        ],
+        "correctAnswer": 0,
+        "explanation": "inspire (truyền cảm hứng, khích lệ) trái nghĩa với discourage (làm nản lòng).",
+        "groupId": "EN-12_18"
+      },
+      {
+        "id": "Q_A12_19",
+        "examId": "EX_ANH12_1201",
+        "type": "mcq",
+        "points": 1,
+        "content": "Question 19: Which of the following is NOT mentioned as a product created by Steve Jobs at Apple?",
+        "options": [
+          "iMac",
+          "iTool",
+          "iPad",
+          "iPhone"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Đoạn 4 nêu rõ các sản phẩm: iMac, iPod, iPhone, and iPad (không có iTool).",
+        "groupId": "EN-12_18",
+        "passage": "Read the passage about Steve Jobs:\nSteve Jobs, born on February 24, 1955, in San Francisco, California, was one of the most influential innovators in modern technology. In 1976, Jobs co-founded Apple with Steve Wozniak and Ronald Wayne in his garage. Their first big success, the Apple II, helped make personal computers popular. Jobs’s belief that technology should be both powerful and beautiful became Apple’s guiding principle.\nAfter leaving Apple in 1985, Jobs founded NeXT, a company that developed advanced computers for businesses and education. When Jobs returned to Apple in 1997, the company was near collapse. He led it to success again with products like the iMac, iPod, iPhone, and iPad.\nSteve Jobs passed away on October 5, 2011, but his creative vision and passion continue to inspire millions around the world."
+      },
+      {
+        "id": "Q_A12_26",
+        "examId": "EX_ANH12_1201",
+        "type": "mcq",
+        "points": 1,
+        "content": "Question 26: Fast food chains and international restaurants have become popular, (26) ______.",
+        "options": [
+          "offering a wide range of dishes and more food choices to local people",
+          "which offered a wide range of dishes and more food choices to local people",
+          "offer a wide range of dishes and more food choices to local people",
+          "offered a wide range of dishes and more food choices to local people"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Mệnh đề phân từ hiện tại (Present Participle \"offering...\") diễn tả kết quả/bổ sung ý cho mệnh đề chính ở hiện tại hoàn thành."
+      },
+      {
+        "id": "Q_A12_32",
+        "examId": "EX_ANH12_1201",
+        "type": "mcq",
+        "points": 1,
+        "passage": "Read the passage on Renewable Energy:\nSolar power is all about harnessing the energy of the sun by using solar panels to convert sunlight into usable electricity. This highly efficient form of energy produces zero emissions. Moreover, solar panels are perfect for installation on a small scale, such as in private homes, since they require very little maintenance and have a long lifespan.\nWind power, on the other hand, involves converting the energy of the wind into electricity using large turbines... Wind and solar power contribute significantly to a green environment by reducing our reliance on fossil fuels, helping us cut down on pollution and slow climate change.",
+        "content": "Question 32: The phrase \"<b><u>cut down on</u></b>\" in the passage is CLOSEST in meaning to _______",
+        "options": [
+          "increase",
+          "eliminate",
+          "prioritize",
+          "reduce"
+        ],
+        "correctAnswer": 3,
+        "explanation": "cut down on = reduce (cắt giảm, làm giảm ô nhiễm).",
+        "groupId": "EN-12_32"
+      },
+      {
+        "id": "Q_A12_36",
+        "examId": "EX_ANH12_1201",
+        "type": "mcq",
+        "points": 1,
+        "content": "Question 36: The word \"<b><u>private</u></b>\" in the passage is OPPOSITE in meaning to _______",
+        "options": [
+          "alone",
+          "individual",
+          "popular",
+          "public"
+        ],
+        "correctAnswer": 3,
+        "explanation": "private (tư nhân, riêng tư) trái nghĩa với public (công cộng).",
+        "groupId": "EN-12_32",
+        "passage": "Read the passage on Renewable Energy:\nSolar power is all about harnessing the energy of the sun by using solar panels to convert sunlight into usable electricity. This highly efficient form of energy produces zero emissions. Moreover, solar panels are perfect for installation on a small scale, such as in private homes, since they require very little maintenance and have a long lifespan.\nWind power, on the other hand, involves converting the energy of the wind into electricity using large turbines... Wind and solar power contribute significantly to a green environment by reducing our reliance on fossil fuels, helping us cut down on pollution and slow climate change."
+      }
+    ],
+    "classes": [
+      "12A1",
+      "12A2"
+    ]
+  },
+  {
+    "id": "EX_ANH10_101",
+    "title": "Kiểm tra Học kỳ I — Tiếng Anh 10 (Mã đề 101 - Trắc nghiệm, Đọc hiểu & Viết lại câu)",
+    "subject": "Tiếng Anh 10",
+    "durationMinutes": 45,
+    "classIds": [
+      "CLS_10A1",
+      "CLS_10A2"
+    ],
+    "creatorId": "USR_GV002",
+    "createdBy": "gv02",
+    "creatorName": "Cô Nguyễn Thu Hà",
+    "status": "OPEN",
+    "listeningScript": "Listen carefully to the profile of a famous teen pop singer. He is now a popular teen idol around the world. Unlike many other performers, this talented artist can write his own music and play many musical instruments. Impressively, he learned to play the piano, drums, and guitar completely by himself when he was young. Later, his mother uploaded his cover songs on social media when he was fourteen years old, not twelve. Within a short time, his debut music video reached more than two million total views online. Listen to the report on waste and recycling in the United States. Garbage is a serious problem in the U.S. Every year, Americans produce about 308 billion pounds of waste. A significant portion of this garbage ends up in landfills, but many landfills are running out of space to accommodate all the waste. One major factor contributing to this problem is the low recycling rate. In fact, half of all the garbage in the U.S. could be recycled and used again. Recycling not only helps reduce landfill waste, but it also saves energy. For example, recycling newspapers saves trees, while recycling glass, plastic and cans conserves oil and electricity. By recycling, we can reduce pollution, conserve resources, and help build a more sustainable future for everyone.",
+    "createdAt": "2026-11-07",
+    "items": [
+      {
+        "id": "Q_A10_01",
+        "examId": "EX_ANH10_101",
+        "type": "mcq",
+        "points": 0.5,
+        "content": "Question 1: They performed excellently, ______ the audience welcomed with a big round of applause.",
+        "options": [
+          "so",
+          "but",
+          "and",
+          "or"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Liên từ \"and\" nối hai mệnh đề đồng đẳng diễn tả chuỗi sự việc tích cực tiếp nối nhau."
+      },
+      {
+        "id": "Q_A10_02",
+        "examId": "EX_ANH10_101",
+        "type": "mcq",
+        "points": 0.5,
+        "content": "Question 2: Vietnam ___________ rice and coffee to other countries across the globe.",
+        "options": [
+          "export",
+          "organize",
+          "import",
+          "donate"
+        ],
+        "correctAnswer": 0,
+        "explanation": "export something to other countries: xuất khẩu gạo và cà phê sang các quốc gia khác."
+      },
+      {
+        "id": "Q_A10_03",
+        "examId": "EX_ANH10_101",
+        "type": "mcq",
+        "points": 0.5,
+        "content": "Question 3: She was so _______ that she left the theatre early.",
+        "options": [
+          "excited",
+          "exciting",
+          "bored",
+          "boring"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Tính từ đuôi -ed (bored) diễn tả cảm xúc của người (cô ấy cảm thấy chán nên rời rạp sớm)."
+      },
+      {
+        "id": "Q_A10_04",
+        "examId": "EX_ANH10_101",
+        "type": "mcq",
+        "points": 0.5,
+        "content": "Question 4: Listen! The president ____________ a speech.",
+        "options": [
+          "gave",
+          "gives",
+          "is giving",
+          "give"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Dấu hiệu \"Listen!\" ở đầu câu dùng thì Hiện tại tiếp diễn (is giving)."
+      },
+      {
+        "id": "Q_A10_05",
+        "examId": "EX_ANH10_101",
+        "type": "mcq",
+        "points": 0.5,
+        "content": "Question 5: My parents advised me __________ in their footsteps.",
+        "options": [
+          "follow",
+          "having followed",
+          "followed",
+          "to follow"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Cấu trúc: advise somebody to do something (khuyên ai làm gì)."
+      },
+      {
+        "id": "Q_A10_06",
+        "examId": "EX_ANH10_101",
+        "type": "mcq",
+        "points": 0.5,
+        "passage": "Read the following notice:\nENERGY SAVING TIPS — Turn off Appliances\nMost electrical and electronic (22) _______ can safely be turned off at the plug to save energy. (23) _______ satellite and digital TV recorders that may need to stay plugged in. You could save about £30 a year by (24) _______ appliances left in standby mode.",
+        "content": "Question 6 (Blank 22): Most electrical and electronic (22) _______ can safely be turned off at the plug to save energy.",
+        "options": [
+          "appliances",
+          "resources",
+          "items",
+          "origins"
+        ],
+        "correctAnswer": 0,
+        "explanation": "electrical and electronic appliances: các thiết bị điện và điện tử."
+      },
+      {
+        "id": "Q_A10_07",
+        "examId": "EX_ANH10_101",
+        "type": "mcq",
+        "points": 0.5,
+        "content": "Question 7: Rearrange the dialogue to make a meaningful conversation:\na. Mia: I'm really excited for the trip next month!\nb. Lisa: The food there is amazing! You'll love it.\nc. Lisa: Absolutely! What are you most looking forward to?\nd. Mia: I can't wait to see the beaches and try the local food.\ne. Mia: I'm sure I will. How about you?",
+        "options": [
+          "a-c-d-b-e",
+          "a-b-c-e-d",
+          "a-d-c-b-e",
+          "a-d-b-c-e"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Thứ tự hợp lý: a -> c -> d -> b -> e."
+      },
+      {
+        "id": "Q_A10_17",
+        "examId": "EX_ANH10_101",
+        "type": "mcq",
+        "points": 0.5,
+        "passage": "Read the passage about Fast Fashion:\nThe phrase fast fashion describes the trendiest clothes available at the lowest prices... One important reason why fast fashion is less expensive than traditional fashion is that the quality is worse... Trendy clothes usually won't last because the materials used to make them are cheap and not as good quality. For example, in a fast fashion store, you are more likely to find a sweater made of acrylic, a synthetic material, than wool.",
+        "content": "Question 17: The word \"<b><u>trendiest</u></b>\" in paragraph 1 is OPPOSITE in meaning to _______",
+        "options": [
+          "stylish",
+          "popular",
+          "fashionable",
+          "out-of-date"
+        ],
+        "correctAnswer": 3,
+        "explanation": "trendiest (hợp thời trang nhất) trái nghĩa với out-of-date (lỗi thời).",
+        "groupId": "EN-10_17"
+      },
+      {
+        "id": "Q_A10_19",
+        "examId": "EX_ANH10_101",
+        "type": "mcq",
+        "points": 0.5,
+        "content": "Question 19: The word \"<b><u>synthetic</u></b>\" in paragraph 3 could best be replaced by _______",
+        "options": [
+          "cheap",
+          "fake",
+          "natural",
+          "artificial"
+        ],
+        "correctAnswer": 3,
+        "explanation": "synthetic = artificial (nhân tạo, tổng hợp).",
+        "groupId": "EN-10_17",
+        "passage": "Read the passage about Fast Fashion:\nThe phrase fast fashion describes the trendiest clothes available at the lowest prices... One important reason why fast fashion is less expensive than traditional fashion is that the quality is worse... Trendy clothes usually won't last because the materials used to make them are cheap and not as good quality. For example, in a fast fashion store, you are more likely to find a sweater made of acrylic, a synthetic material, than wool."
+      },
+      {
+        "id": "Q_A10_29",
+        "examId": "EX_ANH10_101",
+        "type": "mcq",
+        "points": 0.5,
+        "passage": "Read the passage about Learning Music:\nMany children have music classes when they attend school. And it is thought that music can help them learn other subjects better. Research has shown that it can improve children's performances in certain subjects... Music also helps you think of new ideas and believe more in yourself... One of the biggest benefits, of course, is that listening to music can reduce your stress.",
+        "content": "Question 29: What is the main idea of the passage?",
+        "options": [
+          "Ways to teach music",
+          "New ideas in music",
+          "Benefits of learning music",
+          "Ways to write a piece"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Toàn bài nói về những lợi ích của việc học âm nhạc (Benefits of learning music)."
+      },
+      {
+        "id": "Q_A10_35",
+        "examId": "EX_ANH10_101",
+        "type": "short_answer",
+        "points": 1,
+        "content": "WRITING PART 1 — Question 35 (Rewrite in Passive Voice): \"The engineer will build a skyscraper in the city center.\" -> Viết lại câu bắt đầu bằng \"A skyscraper...\"",
+        "correctAnswer": [
+          "A skyscraper will be built in the city center by the engineer",
+          "A skyscraper will be built in the city center by the engineer.",
+          "A skyscraper will be built by the engineer in the city center",
+          "will be built in the city center by the engineer"
+        ],
+        "explanation": "Câu bị động thì tương lai đơn (will + be + V3/ed): A skyscraper will be built in the city center by the engineer."
+      },
+      {
+        "id": "Q_A10_36",
+        "examId": "EX_ANH10_101",
+        "type": "short_answer",
+        "points": 1,
+        "content": "WRITING PART 1 — Question 36 (Rewrite in Passive Voice): \"The students visited the museum yesterday.\" -> Viết lại câu bắt đầu bằng \"The museum...\"",
+        "correctAnswer": [
+          "The museum was visited by the students yesterday",
+          "The museum was visited by the students yesterday.",
+          "was visited by the students yesterday"
+        ],
+        "explanation": "Câu bị động thì quá khứ đơn (was/were + V3/ed): The museum was visited by the students yesterday."
+      },
+      {
+        "id": "Q_A10_37",
+        "examId": "EX_ANH10_101",
+        "type": "short_answer",
+        "points": 0.75,
+        "content": "WRITING PART 1 — Question 37 (Combine using \"and, or, but, so\"): \"He got high scores in the exam. He was admitted to university.\"",
+        "correctAnswer": [
+          "He got high scores in the exam, so he was admitted to university",
+          "He got high scores in the exam, so he was admitted to university.",
+          "He got high scores in the exam so he was admitted to university",
+          "He got high scores in the exam, so I was admitted to university"
+        ],
+        "explanation": "Dùng liên từ chỉ kết quả \"so\": He got high scores in the exam, so he was admitted to university."
+      },
+      {
+        "id": "Q_A10_38",
+        "examId": "EX_ANH10_101",
+        "type": "short_answer",
+        "points": 0.75,
+        "content": "WRITING PART 2 — Question 38 (Complete the sentence): He / be going / attend / music festival / next week.",
+        "correctAnswer": [
+          "He is going to attend a music festival next week",
+          "He is going to attend a music festival next week.",
+          "He is going to attend the music festival next week",
+          "He is going to attend the music festival next week."
+        ],
+        "explanation": "Thì tương lai gần (be going to + V): He is going to attend a/the music festival next week."
+      },
+      {
+        "id": "Q_A10_39",
+        "examId": "EX_ANH10_101",
+        "type": "short_answer",
+        "points": 0.75,
+        "content": "WRITING PART 2 — Question 39 (Complete the sentence): He / go / the youth club / every Sunday.",
+        "correctAnswer": [
+          "He goes to the youth club every Sunday",
+          "He goes to the youth club every Sunday."
+        ],
+        "explanation": "Hiện tại đơn với chủ ngữ số ít \"He\" và trạng từ \"every Sunday\": He goes to the youth club every Sunday."
+      },
+      {
+        "id": "Q_A10_40",
+        "examId": "EX_ANH10_101",
+        "type": "short_answer",
+        "points": 0.75,
+        "content": "WRITING PART 2 — Question 40 (Complete the sentence): We / enjoy / take part / the game show.",
+        "correctAnswer": [
+          "We enjoy taking part in the game show",
+          "We enjoy taking part in the game show."
+        ],
+        "explanation": "Cấu trúc enjoy + V-ing và cụm take part in: We enjoy taking part in the game show."
+      }
+    ],
+    "classes": [
+      "10A1",
+      "10A2"
+    ]
+  },
+  {
+    "id": "EX_LISTENING_CA1",
+    "title": "Kiểm tra Kỹ năng Nghe (Listening CA 1) — 5 câu True/False & 5 câu Nghe điền 1 từ",
+    "subject": "Tiếng Anh 10 (Listening)",
+    "durationMinutes": 15,
+    "classIds": [
+      "CLS_10A1",
+      "CLS_10A2"
+    ],
+    "creatorId": "USR_GV001",
+    "createdBy": "giaovien",
+    "creatorName": "Thầy Lê Hoàng Nam",
+    "status": "OPEN",
+    "listeningScript": "Listen carefully to the profile of a famous teen pop singer. He is now a popular teen idol around the world. Unlike many other performers, this talented artist can write his own music and play many musical instruments. Impressively, he learned to play the piano, drums, and guitar completely by himself when he was young. Later, his mother uploaded his cover songs on social media when he was fourteen years old, not twelve. Within a short time, his debut music video reached more than two million total views online. Listen to the report on waste and recycling in the United States. Garbage is a serious problem in the U.S. Every year, Americans produce about 308 billion pounds of waste. A significant portion of this garbage ends up in landfills, but many landfills are running out of space to accommodate all the waste. One major factor contributing to this problem is the low recycling rate. In fact, half of all the garbage in the U.S. could be recycled and used again. Recycling not only helps reduce landfill waste, but it also saves energy. For example, recycling newspapers saves trees, while recycling glass, plastic and cans conserves oil and electricity. By recycling, we can reduce pollution, conserve resources, and help build a more sustainable future for everyone.",
+    "createdAt": "2026-11-07",
+    "items": [
+      {
+        "id": "Q_LIS_01",
+        "examId": "EX_LISTENING_CA1",
+        "type": "listening_tf",
+        "points": 1,
+        "audioScript": "Listen carefully to the profile of a famous teen pop singer. He is now a popular teen idol around the world. Unlike many other performers, this talented artist can write his own music and play many musical instruments. Impressively, he learned to play the piano, drums, and guitar completely by himself when he was young. Later, his mother uploaded his cover songs on social media when he was fourteen years old, not twelve. Within a short time, his debut music video reached more than two million total views online.",
+        "passage": "PART 1: Listen and decide whether the following sentences are True (T) or False (F). Click \"Phát băng nghe (Play Audio)\" above to listen.",
+        "content": "Câu 1 (Listening True/False): That pop singer is a popular teen idol around the world.",
+        "options": [
+          "True (T)",
+          "False (F)"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Trong bài nghe: \"He is now a popular teen idol around the world.\" -> True (T)."
+      },
+      {
+        "id": "Q_LIS_02",
+        "examId": "EX_LISTENING_CA1",
+        "type": "listening_tf",
+        "points": 1,
+        "audioScript": "Listen carefully to the profile of a famous teen pop singer. He is now a popular teen idol around the world. Unlike many other performers, this talented artist can write his own music and play many musical instruments. Impressively, he learned to play the piano, drums, and guitar completely by himself when he was young. Later, his mother uploaded his cover songs on social media when he was fourteen years old, not twelve. Within a short time, his debut music video reached more than two million total views online.",
+        "content": "Câu 2 (Listening True/False): This artist can’t write music and play many instruments.",
+        "options": [
+          "True (T)",
+          "False (F)"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Trong bài nghe: \"this talented artist CAN write his own music and play many musical instruments\" -> False (F)."
+      },
+      {
+        "id": "Q_LIS_03",
+        "examId": "EX_LISTENING_CA1",
+        "type": "listening_tf",
+        "points": 1,
+        "audioScript": "Listen carefully to the profile of a famous teen pop singer. He is now a popular teen idol around the world. Unlike many other performers, this talented artist can write his own music and play many musical instruments. Impressively, he learned to play the piano, drums, and guitar completely by himself when he was young. Later, his mother uploaded his cover songs on social media when he was fourteen years old, not twelve. Within a short time, his debut music video reached more than two million total views online.",
+        "content": "Câu 3 (Listening True/False): That singer learned to play the piano, drums, guitar by himself.",
+        "options": [
+          "True (T)",
+          "False (F)"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Trong bài nghe: \"he learned to play the piano, drums, and guitar completely by himself\" -> True (T)."
+      },
+      {
+        "id": "Q_LIS_04",
+        "examId": "EX_LISTENING_CA1",
+        "type": "listening_tf",
+        "points": 1,
+        "audioScript": "Listen carefully to the profile of a famous teen pop singer. He is now a popular teen idol around the world. Unlike many other performers, this talented artist can write his own music and play many musical instruments. Impressively, he learned to play the piano, drums, and guitar completely by himself when he was young. Later, his mother uploaded his cover songs on social media when he was fourteen years old, not twelve. Within a short time, his debut music video reached more than two million total views online.",
+        "content": "Câu 4 (Listening True/False): His mother uploaded his cover songs on social media when he was twelve.",
+        "options": [
+          "True (T)",
+          "False (F)"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Trong bài nghe: mẹ anh ấy đăng video khi anh ấy 14 tuổi (fourteen), không phải 12 tuổi -> False (F)."
+      },
+      {
+        "id": "Q_LIS_05",
+        "examId": "EX_LISTENING_CA1",
+        "type": "listening_tf",
+        "points": 1,
+        "audioScript": "Listen carefully to the profile of a famous teen pop singer. He is now a popular teen idol around the world. Unlike many other performers, this talented artist can write his own music and play many musical instruments. Impressively, he learned to play the piano, drums, and guitar completely by himself when he was young. Later, his mother uploaded his cover songs on social media when he was fourteen years old, not twelve. Within a short time, his debut music video reached more than two million total views online.",
+        "content": "Câu 5 (Listening True/False): His music video reached more than 2 million total views.",
+        "options": [
+          "True (T)",
+          "False (F)"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Trong bài nghe: \"his debut music video reached more than two million total views online\" -> True (T)."
+      },
+      {
+        "id": "Q_LIS_06",
+        "examId": "EX_LISTENING_CA1",
+        "type": "listening_fill",
+        "points": 1,
+        "audioScript": "Listen to the report on waste and recycling in the United States. Garbage is a serious problem in the U.S. Every year, Americans produce about 308 billion pounds of waste. A significant portion of this garbage ends up in landfills, but many landfills are running out of space to accommodate all the waste. One major factor contributing to this problem is the low recycling rate. In fact, half of all the garbage in the U.S. could be recycled and used again. Recycling not only helps reduce landfill waste, but it also saves energy. For example, recycling newspapers saves trees, while recycling glass, plastic and cans conserves oil and electricity. By recycling, we can reduce pollution, conserve resources, and help build a more sustainable future for everyone.",
+        "passage": "PART 2: Listen and fill in the missing words (1 word for each blank from 6 to 10). You will listen twice:\n\"Garbage is a serious problem in the U.S. Every year, Americans (6)____________ about 308 billion pounds of waste. A significant portion of this garbage ends up in landfills, but many landfills are running out of space to accommodate all the waste. One major (7)_____________ contributing to this problem is the low recycling rate. In fact, half of all the garbage in the U.S. could be recycled and used again. Recycling not only helps reduce landfill waste, but it also saves (8) ____________. For example, recycling newspapers saves trees, while recycling glass, (9)______________ and cans conserves oil and electricity. By recycling, we can reduce pollution, conserve resources, and help build a more (10)______________ future for everyone.\"",
+        "content": "Câu 6 (Listening Fill-in-1-word): Every year, Americans (6)____________ about 308 billion pounds of waste.",
+        "correctAnswer": [
+          "produce",
+          "generate",
+          "create"
+        ],
+        "explanation": "Từ cần điền vào chỗ trống (6) là: produce."
+      },
+      {
+        "id": "Q_LIS_07",
+        "examId": "EX_LISTENING_CA1",
+        "type": "listening_fill",
+        "points": 1,
+        "audioScript": "Listen to the report on waste and recycling in the United States. Garbage is a serious problem in the U.S. Every year, Americans produce about 308 billion pounds of waste. A significant portion of this garbage ends up in landfills, but many landfills are running out of space to accommodate all the waste. One major factor contributing to this problem is the low recycling rate. In fact, half of all the garbage in the U.S. could be recycled and used again. Recycling not only helps reduce landfill waste, but it also saves energy. For example, recycling newspapers saves trees, while recycling glass, plastic and cans conserves oil and electricity. By recycling, we can reduce pollution, conserve resources, and help build a more sustainable future for everyone.",
+        "content": "Câu 7 (Listening Fill-in-1-word): One major (7)_____________ contributing to this problem is the low recycling rate.",
+        "correctAnswer": [
+          "factor",
+          "reason",
+          "cause"
+        ],
+        "explanation": "Từ cần điền vào chỗ trống (7) là: factor."
+      },
+      {
+        "id": "Q_LIS_08",
+        "examId": "EX_LISTENING_CA1",
+        "type": "listening_fill",
+        "points": 1,
+        "audioScript": "Listen to the report on waste and recycling in the United States. Garbage is a serious problem in the U.S. Every year, Americans produce about 308 billion pounds of waste. A significant portion of this garbage ends up in landfills, but many landfills are running out of space to accommodate all the waste. One major factor contributing to this problem is the low recycling rate. In fact, half of all the garbage in the U.S. could be recycled and used again. Recycling not only helps reduce landfill waste, but it also saves energy. For example, recycling newspapers saves trees, while recycling glass, plastic and cans conserves oil and electricity. By recycling, we can reduce pollution, conserve resources, and help build a more sustainable future for everyone.",
+        "content": "Câu 8 (Listening Fill-in-1-word): Recycling not only helps reduce landfill waste, but it also saves (8) ____________.",
+        "correctAnswer": [
+          "energy",
+          "resources"
+        ],
+        "explanation": "Từ cần điền vào chỗ trống (8) là: energy (hoặc resources)."
+      },
+      {
+        "id": "Q_LIS_09",
+        "examId": "EX_LISTENING_CA1",
+        "type": "listening_fill",
+        "points": 1,
+        "audioScript": "Listen to the report on waste and recycling in the United States. Garbage is a serious problem in the U.S. Every year, Americans produce about 308 billion pounds of waste. A significant portion of this garbage ends up in landfills, but many landfills are running out of space to accommodate all the waste. One major factor contributing to this problem is the low recycling rate. In fact, half of all the garbage in the U.S. could be recycled and used again. Recycling not only helps reduce landfill waste, but it also saves energy. For example, recycling newspapers saves trees, while recycling glass, plastic and cans conserves oil and electricity. By recycling, we can reduce pollution, conserve resources, and help build a more sustainable future for everyone.",
+        "content": "Câu 9 (Listening Fill-in-1-word): ...while recycling glass, (9)______________ and cans conserves oil and electricity.",
+        "correctAnswer": [
+          "plastic",
+          "plastics"
+        ],
+        "explanation": "Từ cần điền vào chỗ trống (9) là: plastic."
+      },
+      {
+        "id": "Q_LIS_10",
+        "examId": "EX_LISTENING_CA1",
+        "type": "listening_fill",
+        "points": 1,
+        "audioScript": "Listen to the report on waste and recycling in the United States. Garbage is a serious problem in the U.S. Every year, Americans produce about 308 billion pounds of waste. A significant portion of this garbage ends up in landfills, but many landfills are running out of space to accommodate all the waste. One major factor contributing to this problem is the low recycling rate. In fact, half of all the garbage in the U.S. could be recycled and used again. Recycling not only helps reduce landfill waste, but it also saves energy. For example, recycling newspapers saves trees, while recycling glass, plastic and cans conserves oil and electricity. By recycling, we can reduce pollution, conserve resources, and help build a more sustainable future for everyone.",
+        "content": "Câu 10 (Listening Fill-in-1-word): ...and help build a more (10)______________ future for everyone.",
+        "correctAnswer": [
+          "sustainable",
+          "green"
+        ],
+        "explanation": "Từ cần điền vào chỗ trống (10) là: sustainable."
+      }
+    ],
+    "classes": [
+      "10A1",
+      "10A2"
+    ]
+  },
+  {
+    "id": "EX_TOAN12_DS",
+    "title": "Đề Ôn Tập Đạo Hàm & Khảo Sát Hàm Số (Toán THPT)",
+    "subject": "Toán học",
+    "durationMinutes": 25,
+    "classIds": [
+      "CLS_12A1",
+      "CLS_11B1"
+    ],
+    "creatorId": "USR_GV001",
+    "createdBy": "giaovien",
+    "creatorName": "Thầy Lê Hoàng Nam",
+    "status": "OPEN",
+    "listeningScript": "",
+    "createdAt": "2026-11-05",
+    "items": [
+      {
+        "id": "Q_TOAN_01",
+        "examId": "EX_TOAN12_DS",
+        "type": "mcq",
+        "points": 2.5,
+        "content": "Cho hàm số y = x^3 - 3x + 2. Điểm cực đại của đồ thị hàm số có tọa độ là:",
+        "options": [
+          "(-1; 4)",
+          "(1; 0)",
+          "(-1; 0)",
+          "(1; 4)"
+        ],
+        "correctOption": 0,
+        "explanation": "Ta có y' = 3x^2 - 3 = 0 <=> x = -1 hoặc x = 1. Tại x = -1 hàm số đạt cực đại (-1; 4).",
+        "correctAnswer": 0
+      },
+      {
+        "id": "Q_TOAN_02",
+        "examId": "EX_TOAN12_DS",
+        "type": "tf_group",
+        "points": 2.5,
+        "content": "Cho hàm số y = (2x - 1) / (x + 1) có đồ thị (C). Xét tính Đúng/Sai của các mệnh đề sau:",
+        "statements": [
+          "Tập xác định của hàm số là D = R \\ {-1}.",
+          "Đồ thị (C) có tiệm cận ngang là y = -1 và tiệm cận đứng là x = 2.",
+          "Hàm số đồng biến trên từng khoảng xác định.",
+          "Giao điểm của (C) với trục tung Oy là điểm M(0; -1)."
+        ],
+        "explanation": "Tiệm cận đứng là x = -1 và tiệm cận ngang là y = 2 nên mệnh đề b sai.",
+        "correctAnswer": [
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "Q_TOAN_03",
+        "examId": "EX_TOAN12_DS",
+        "type": "short_answer",
+        "points": 2.5,
+        "content": "Tìm giá trị lớn nhất của hàm số f(x) = -x^2 + 4x + 5 trên đoạn [0; 3].",
+        "acceptedAnswers": [
+          "9",
+          "9.0",
+          "9,0"
+        ],
+        "explanation": "Đỉnh parabol tại x = 2 thuộc [0; 3], suy ra max f(x) = f(2) = 9.",
+        "correctAnswer": [
+          "9",
+          "9.0",
+          "9,0"
+        ]
+      },
+      {
+        "id": "Q_TOAN_04",
+        "examId": "EX_TOAN12_DS",
+        "type": "essay",
+        "points": 2.5,
+        "content": "Trình bày quy tắc tìm điểm cực trị của hàm số y = f(x) bằng đạo hàm cấp một (Quy tắc 1).",
+        "rubricKeywords": [
+          "tập xác định",
+          "đạo hàm",
+          "bảng biến thiên",
+          "đổi dấu"
+        ],
+        "sampleAnswer": "Tìm tập xác định, tính đạo hàm f'(x), lập bảng biến thiên và kết luận điểm cực trị khi f'(x) đổi dấu.",
+        "explanation": "Đối chiếu 4 từ khóa trọng tâm trong quy tắc tìm cực trị."
+      }
+    ],
+    "classes": [
+      "12A1",
+      "11B1"
+    ]
+  },
+  {
+    "id": "EX_TIN12_GK",
+    "title": "Đề Kiểm tra Định kỳ: Cấu trúc Dữ liệu, Giải thuật & Lập trình Web",
+    "subject": "Tin học 12",
+    "durationMinutes": 30,
+    "classIds": [
+      "CLS_12A1",
+      "CLS_12A2"
+    ],
+    "creatorId": "USR_GV001",
+    "createdBy": "giaovien",
+    "creatorName": "Thầy Lê Hoàng Nam",
+    "status": "OPEN",
+    "listeningScript": "",
+    "createdAt": "2026-11-01",
+    "items": [
+      {
+        "id": "Q_TIN_01",
+        "examId": "EX_TIN12_GK",
+        "type": "mcq",
+        "points": 2,
+        "content": "Trong cấu trúc dữ liệu Ngăn xếp (Stack), thao tác thêm và lấy phần tử hoạt động theo nguyên tắc nào sau đây?",
+        "options": [
+          "FIFO (First In, First Out — Vào trước ra trước)",
+          "LIFO (Last In, First Out — Vào sau ra trước)",
+          "Truy cập ngẫu nhiên theo chỉ số bất kỳ trong O(1)",
+          "Ưu tiên phần tử có khóa nhỏ nhất ra trước"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Ngăn xếp (Stack) tuân theo nguyên lý LIFO (Last In, First Out)."
+      },
+      {
+        "id": "Q_TIN_03",
+        "examId": "EX_TIN12_GK",
+        "type": "tf_group",
+        "points": 3,
+        "content": "Cho một ứng dụng Web triển khai trên nền tảng Google Apps Script kết nối với Google Sheets. Xét tính Đúng/Sai của các mệnh đề sau:",
+        "statements": [
+          "Hàm doGet(e) trong Code.gs được thực thi tự động khi người dùng truy cập vào đường dẫn Web App.",
+          "Lệnh google.script.run ở phía trình duyệt dùng để gọi trực tiếp các hàm phía Server (Code.gs).",
+          "File HTML trong HtmlService không được phép sử dụng CSS hoặc hiệu ứng chuyển động JavaScript.",
+          "Dữ liệu từ bài kiểm tra của học sinh có thể ghi trực tiếp vào từng dòng của Google Sheets."
+        ],
+        "correctAnswer": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "explanation": "Mệnh đề (a), (b), (d) Đúng. Mệnh đề (c) Sai."
+      },
+      {
+        "id": "Q_TIN_02",
+        "examId": "EX_TIN12_GK",
+        "type": "mcq",
+        "points": 2,
+        "content": "Trong Google Apps Script, phương thức nào dùng để mở một Google Spreadsheet thông qua ID của tệp?",
+        "options": [
+          "SpreadsheetApp.openById(id)",
+          "SpreadsheetApp.getFileById(id)",
+          "DriveApp.openSpreadsheet(id)",
+          "DocumentApp.openById(id)"
+        ],
+        "correctOption": 0,
+        "explanation": "SpreadsheetApp.openById(id) trả về đối tượng Spreadsheet tương ứng với ID trên Google Drive.",
+        "correctAnswer": 0
+      },
+      {
+        "id": "Q_TIN_04",
+        "examId": "EX_TIN12_GK",
+        "type": "short_answer",
+        "points": 2.5,
+        "content": "Cho hàm đệ quy tính giai thừa F(n) = n * F(n - 1) với F(0) = 1. Giá trị của biểu thức F(5) + F(3) bằng bao nhiêu?",
+        "correctAnswer": [
+          "126",
+          "126.0"
+        ],
+        "explanation": "Ta có F(5) = 120 và F(3) = 6. Vậy F(5) + F(3) = 126."
+      },
+      {
+        "id": "Q_TIN_05",
+        "examId": "EX_TIN12_GK",
+        "type": "essay",
+        "points": 2.5,
+        "content": "Trình bày khái niệm hàm đệ quy trong lập trình. Nêu rõ 2 thành phần bắt buộc phải có của một hàm đệ quy và giải thích điều gì xảy ra nếu thiếu điều kiện dừng.",
+        "rubricKeywords": [
+          "gọi lại chính nó",
+          "điều kiện dừng",
+          "trường hợp cơ sở",
+          "bước đệ quy",
+          "tràn bộ nhớ",
+          "vòng lặp vô hạn"
+        ],
+        "sampleAnswer": "Hàm đệ quy là hàm tự gọi lại chính nó trong thân hàm. Một hàm đệ quy gồm 2 phần bắt buộc: (1) Điều kiện dừng (trường hợp cơ sở) và (2) Bước đệ quy. Nếu thiếu điều kiện dừng sẽ gây vòng lặp vô hạn và tràn bộ nhớ ngăn xếp.",
+        "explanation": "Máy chấm tự động dựa trên các ý chính: gọi lại chính nó, điều kiện dừng, bước đệ quy, tràn bộ nhớ."
+      }
+    ],
+    "classes": [
+      "12A1",
+      "12A2"
+    ]
+  }
+]

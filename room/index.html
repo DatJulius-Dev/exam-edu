@@ -1,0 +1,65 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;color:#183449;font:16px/1.6 system-ui,sans-serif}header,nav,.line,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{background:#112f42;color:white;padding:12px 17px;border-radius:14px;justify-content:space-between}time{color:#7cf0d3;font:bold 22px monospace}button,label,textarea{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #d8e2e7;border-radius:10px;padding:8px 13px}button:hover,label:hover{border-color:#06876f}button{font-size:14px;font-weight:600}button:disabled{opacity:.5}section{max-height:460px;overflow:auto;padding:2px 8px 5px 0}article{border:1px solid #dae3eb;background:white;border-radius:14px;padding:20px;margin-bottom:12px;overflow-wrap:anywhere}aside{background:#ecf6f5;padding:14px 18px;border-radius:10px;margin:12px 0}nav{padding:14px 3px;max-height:100px;overflow:auto}nav button{min-width:34px;padding:5px}nav .done,label:has(:checked){background:#e0f7ef;border-color:#159b7d}nav .here{outline:2px solid #136cba}nav .flag{color:#b65e00;background:#fff1c2}label{display:block;margin:6px 0}input{accent-color:#08856d}textarea{width:100%;cursor:text}.line{border-bottom:1px solid #edf0f4;padding:6px 0}.line span{flex:1;min-width:150px}footer{margin-top:10px}#send{background:#05705e;color:white;margin-left:auto}small{color:#526d7c}dialog{border:1px solid #dae5eb;border-radius:15px;max-width:90%}dialog::backdrop{background:#0b253e77}#state{font-size:13px}sub,sup{line-height:0}
+</style>
+<header><b id="count"></b><span id="state"></span><time></time></header>
+<nav></nav><section></section>
+<footer><button id="prev">← Trước</button><button id="flag">⚑ Đánh dấu</button><button id="next">Tiếp →</button><button id="all">Xem tất cả</button><button id="send">Nộp bài</button></footer>
+<dialog><p></p><button id="back">Làm tiếp</button> <button id="yes">Xác nhận nộp</button></dialog>
+<script>
+const $=s=>document.querySelector(s),post=(type,extra={})=>parent.postMessage({isStreamlitMessage:true,type:'streamlit:'+type,...extra},'*')
+let d,ans,seq,deadline,idx=0,all=false,flags=new Set(),tabs,submitted=false,pending
+const done=(q,i)=>q.type==='tf_group'?Object.keys(ans[i]||{}).length===4:ans[i]!==undefined&&String(ans[i]).trim()!==''
+function save(submit=false){
+ if(!d||submitted)return
+ clearTimeout(pending);submitted=submit
+ $('#state').textContent=submit?'Đang nộp…':'Đang lưu…'
+ post('setComponentValue',{dataType:'json',value:{nonce:d.nonce,seq:++seq,answers:ans,tabs,submit}})
+ if(submit){$('section').inert=true;setTimeout(()=>{if(submitted){submitted=false;$('#state').textContent='Chưa xác nhận, thử nộp lại';$('section').inert=false}},8000)}
+}
+function progress(){
+ const n=d.items.filter(done).length
+ $('#count').textContent=n+' / '+d.items.length+' câu hoàn thành'
+ $('nav').innerHTML=d.items.map((q,i)=>'<button class="'+(done(q,i)?'done ':'')+(i===idx?'here ':'')+(flags.has(i)?'flag':'')+'" data-go="'+i+'">'+(i+1)+'</button>').join('')
+ $('#prev').disabled=!idx;$('#next').disabled=idx===d.items.length-1
+ $('#flag').textContent=flags.has(idx)?'Bỏ đánh dấu':'⚑ Đánh dấu'
+ return d.items.length-n
+}
+function draw(){
+ progress();$('#all').textContent=all?'Từng câu':'Xem tất cả'
+ $('section').innerHTML=d.items.map((q,i)=>{
+ if(!all&&idx!==i)return ''
+ const radio=(j,v,text)=>'<label><input type="radio" name="q'+i+'_'+j+'" data-i="'+i+'" data-j="'+j+'" value="'+v+'" '+((j<0?ans[i]:ans[i]?.[j])===v?'checked':'')+'> '+text+'</label>'
+ let body=q.options?.length?q.options.map((x,k)=>radio(-1,k,'ABCD'[k]+'. '+x)).join(''):'<textarea data-i="'+i+'" rows="'+(q.type==='essay'?7:2)+'" placeholder="Nhập bài làm"></textarea>'
+ if(q.type==='tf_group')body=q.statements.map((x,j)=>'<div class="line"><span>'+'abcd'[j]+') '+x+' <small>('+(q.points/4).toLocaleString("vi-VN")+' đ)</small></span>'+radio(j,true,'Đúng')+radio(j,false,'Sai')+'</div>').join('')
+ return '<article id="n'+i+'">'+(q.passage&&!(all&&q.groupId&&q.groupId===d.items[i-1]?.groupId)?'<aside>'+q.passage+'</aside>':'')+(q.audio?'<button data-play="'+i+'">▶ Nghe</button> ':'')+'<b>Câu '+(i+1)+'.</b> '+q.content+' <small>('+q.points+' đ)</small><div>'+body+'</div></article>'
+ }).join('')
+ document.querySelectorAll('textarea').forEach(t=>t.value=ans[t.dataset.i]??'')
+ $('section').scrollTop=0
+ if(all)$('section').scrollTop=$('#n'+idx).offsetTop-$('section').offsetTop
+}
+$('section').oninput=e=>{
+ const el=e.target,{i,j}=el.dataset
+ if(j===undefined)ans[i]=el.value
+ else if(+j<0)ans[i]=+el.value
+ else (ans[i]??={})[j]=el.value==='true'
+ progress();clearTimeout(pending);pending=setTimeout(()=>save(),j===undefined?450:60)
+}
+$('section').onclick=e=>{let i=e.target.dataset.play;if(i===undefined)return
+ if(!window.speechSynthesis)return alert('Trình duyệt không có giọng đọc.')
+ speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(d.items[i].audio);u.lang='en-US';u.rate=.89;speechSynthesis.speak(u)}
+$('nav').onclick=e=>{if(e.target.dataset.go!==undefined){idx=+e.target.dataset.go;draw()}}
+$('#prev').onclick=()=>{idx--;draw()};$('#next').onclick=()=>{idx++;draw()}
+$('#all').onclick=()=>{all=!all;draw()};$('#flag').onclick=()=>{flags.has(idx)?flags.delete(idx):flags.add(idx);progress()}
+$('#send').onclick=()=>{$('dialog p').textContent='Còn '+progress()+' câu chưa hoàn thành. Bạn muốn nộp bài?';$('dialog').showModal()}
+$('#back').onclick=()=>$('dialog').close();$('#yes').onclick=()=>{$('dialog').close();save(true)}
+document.onvisibilitychange=()=>{if(d&&document.hidden){tabs++;save()}}
+addEventListener('message',e=>{
+ if(e.source!==parent||e.data.type!=='streamlit:render')return
+ const x=e.data.args
+ if(!d||d.nonce!==x.nonce){d=x;ans=x.answers;seq=x.seq;tabs=x.tabs;deadline=performance.now()+x.remaining*1000;draw()}
+ if(x.seq>=seq)$('#state').textContent='Đã lưu · Rời trang '+tabs+' lần'
+ post('setFrameHeight',{height:760})
+})
+setInterval(()=>{if(!d)return;let t=Math.max(0,Math.ceil((deadline-performance.now())/1000));$('time').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');if(!t)save(true)},300)
+post('componentReady',{apiVersion:1})
+</script></html>

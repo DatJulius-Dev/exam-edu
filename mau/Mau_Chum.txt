@@ -1,0 +1,33 @@
+Chùm: EN1
+Ngữ liệu: The village was quiet. The children were glad to be home.
+Question 1. Which word is <b>CLOSEST</b> in meaning to <b><u>glad</u></b>?
+A. happy
+B. angry
+C. tired
+D. afraid
+Answer: A
+Điểm: 0,5
+Question 2. Which word is <b>OPPOSITE</b> in meaning to <b><u>quiet</u></b>?
+A. calm
+B. silent
+C. noisy
+D. peaceful
+Answer: C
+Điểm: 0,5
+Chùm: TN1
+Ngữ liệu: Cho các chất H2O, CO2 và O2.
+Câu 3. Xét tính đúng hoặc sai của từng phát biểu.
+a) Một phân tử H2O chứa hai nguyên tử H.
+b) CO2 là đơn chất.
+c) O2 là đơn chất.
+d) Một phân tử CO2 chứa một nguyên tử O.
+Đáp án: Đ,S,Đ,S
+Điểm: 1
+Chùm:
+Câu 4. Giá trị của 2^4 bằng bao nhiêu?
+A. 6
+B. 8
+C. 16
+D. 32
+Đáp án: C
+Điểm: 1
