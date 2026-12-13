@@ -1,0 +1,49 @@
+{
+  "settings": {
+    "schoolName": "THPT Tân Trụ — EduExam Pro",
+    "teacherName": "Thầy Lê Hoàng Nam",
+    "tfScoringRule": "EQUAL",
+    "essayMode": "SMART_RUBRIC",
+    "allowStudentViewSolutions": true,
+    "allowStudentRetake": true,
+    "darkMode": false,
+    "contactPhone": "0905.888.999 (Zalo Hỗ trợ Phòng thi)",
+    "contactEmail": "lehoangnam@tantru.edu.vn",
+    "contactAddress": "Tổ Ngoại ngữ - Tin học, Trường THPT Tân Trụ",
+    "contactHours": "07:30 - 21:30 (Thứ 2 - Chủ nhật) • Hỗ trợ mở quyền thi & giải đáp thắc mắc chấm bài tự động."
+  },
+  "rolePermissions": {
+    "teacher": {
+      "canManageStudents": true,
+      "canManageQuestions": true,
+      "canImportExams": true,
+      "canGradeEssays": true
+    },
+    "student": {
+      "canViewSolutions": true,
+      "canRetake": true,
+      "canUseTools": true,
+      "canEditProfile": true
+    }
+  },
+  "studyNotes": [
+    {
+      "id": "NOTE_ANH12_01",
+      "title": "Cấu trúc Rút gọn Mệnh đề Quan hệ & Mệnh đề Trạng ngữ (Mã đề 1201)",
+      "subject": "Tiếng Anh 12",
+      "targetClass": "Khối 12 (12A1, 12A2)",
+      "authorName": "Thầy Lê Hoàng Nam",
+      "createdAt": "07/11/2026",
+      "content": "1. Khi hai mệnh đề cùng chủ ngữ mang nghĩa chủ động: Dùng V-ing (Ví dụ: Working hard, he passed the exam). 2. Khi mang nghĩa bị động: Dùng V3/ed. 3. Lưu ý từ vựng bài đọc Steve Jobs (biological mother, adopt) và Green Energy (renewable, carbon footprint)."
+    },
+    {
+      "id": "NOTE_ANH10_01",
+      "title": "Trọng tâm Viết lại câu Bị động (Passive Voice) & Kỹ năng Nghe CA 1",
+      "subject": "Tiếng Anh 10",
+      "targetClass": "Khối 10 (10A1, 10A2)",
+      "authorName": "Cô Nguyễn Thu Hà",
+      "createdAt": "07/11/2026",
+      "content": "1. Bị động Tương lai đơn: S + will + be + V3/ed (+ by O). 2. Bị động Quá khứ đơn: S + was/were + V3/ed. 3. Lưu ý phần Listening CA 1: Nghe kỹ các từ khóa số liệu (14 years old, 2 million views) và 5 từ điền khuyết (produce, factor, energy, plastic, sustainable)."
+    }
+  ]
+}

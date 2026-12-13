@@ -1,4 +1,4 @@
-import time, os, hashlib, hmac, sqlite3, json, uuid
+import time, os, hashlib, hmac, sqlite3, json, uuid, math, unicodedata
 from contextlib import contextmanager
 from exam import MAU, ROOT, grade, parse
 
@@ -42,8 +42,48 @@ def allowed(e, u):
     )
 
 
+def keywords(q, text, smart):
+    def clean(v):
+        s = str(v).lower()
+        if not smart:
+            return s
+        return "".join(
+            c for c in unicodedata.normalize("NFD", s) if not unicodedata.combining(c)
+        ).replace("đ", "d")
+
+    return [x for x in q.get("rubricKeywords", []) if clean(x) in clean(text)]
+
+
 def finish(a):
     a["marks"] = grade(a["items"], a["answers"])
+    rules = a.get("rules", {})
+    for i, q in enumerate(a["items"]):
+        pts = q["points"]
+        v = a["answers"].get(str(i))
+        if (
+            q["type"] == "tf_group"
+            and pts != 1
+            and rules.get("tfScoringRule") == "PROGRESSIVE"
+        ):
+            matches = sum(
+                (v or {}).get(str(j)) is x for j, x in enumerate(q["correctAnswer"])
+            )
+            a["marks"][i] = round(pts * [0, 0.1, 0.25, 0.5, 1][matches], 2)
+        if q["type"] == "essay" and v and v.strip():
+            hits = keywords(q, v, rules.get("essayMode") == "SMART_RUBRIC")
+            words = len(v.split())
+            ratio = len(hits) / max(1, len(q.get("rubricKeywords", [])))
+            a["marks"][i] = min(
+                pts,
+                math.floor(
+                    pts
+                    * ratio
+                    * (1 if words >= 18 else 0.9 if words >= 8 else 0.75)
+                    * 4
+                    + 0.5
+                )
+                / 4,
+            )
     a["end"] = min(time.time(), a["deadline"])
 
 
@@ -192,6 +232,7 @@ class Store:
                 k,
                 dict(
                     nonce=uid(),
+                    rules=(get("config", "ui") or {}).get("settings", {}),
                     login=login,
                     name=u["name"],
                     cls=u["cls"],
@@ -220,7 +261,12 @@ class Store:
                 and msg["seq"] > a["seq"]
                 and now <= a["deadline"] + 2
             ):
-                a.update(seq=msg["seq"], answers=msg["answers"], tabs=msg["tabs"])
+                a.update(
+                    seq=msg["seq"],
+                    answers=msg["answers"],
+                    tabs=msg["tabs"],
+                    flags=msg.get("flags", {}),
+                )
                 if msg.get("submit"):
                     finish(a)
             if now >= a["deadline"] and not a.get("end"):
