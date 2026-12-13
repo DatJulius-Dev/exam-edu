@@ -25,7 +25,7 @@ window.addEventListener('message',e=>{
     Object.assign(appState.settings,init.settings)
     syncSignupClassSelectWithClasses()
     el('storageName').textContent=init.storage
-    if(!init.demo)el('signupInfo').textContent='Tài khoản mới cần giáo viên mở quyền trước khi đăng nhập.'
+    el('signupInfo').textContent='Tài khoản mới cần giáo viên mở quyền trước khi đăng nhập.'
   }
   if(reply&&pending?.message.id===reply.id){
     const job=pending;pending=null

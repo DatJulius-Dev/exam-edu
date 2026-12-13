@@ -1,6 +1,25 @@
 import time, os, hashlib, hmac, sqlite3, json, uuid, math, unicodedata
+from random import SystemRandom
 from contextlib import contextmanager
 from exam import MAU, ROOT, grade, parse
+
+
+def attempt_items(exam):
+    """Shuffle once before persisting the attempt. Keep the master key intact."""
+    if not exam.get("shuffleOptions"):
+        return exam["items"]
+    rng = SystemRandom()
+    out = []
+    for source in exam["items"]:
+        q = source.copy()
+        if q["type"] == "mcq" and len(q.get("options", [])) == 4:
+            order = list(range(4))
+            while order == list(range(4)):
+                rng.shuffle(order)
+            q["options"] = [source["options"][i] for i in order]
+            q["correctAnswer"] = order.index(source["correctAnswer"])
+        out.append(q)
+    return out
 
 
 def uid():
@@ -238,7 +257,7 @@ class Store:
                     cls=u["cls"],
                     eid=eid,
                     title=e["title"],
-                    items=e["items"],
+                    items=attempt_items(e),
                     audio=e.get("listeningScript", ""),
                     start=now,
                     deadline=now + 60 * e["durationMinutes"],

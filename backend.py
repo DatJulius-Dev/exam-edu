@@ -1,6 +1,6 @@
 import json, time, datetime, re
 from store import Store, user, password, verify, uid, allowed, keywords
-from exam import ROOT, score, label
+from exam import MAU, parse, ROOT, score, label
 
 base = json.loads((ROOT / "defaults.json").read_text(encoding="utf8"))
 
@@ -49,6 +49,8 @@ def submission(a, u, show):
         if show:
             details.append(
                 dict(
+                    options=q.get("options",[]),
+                    content=q.get("content",""),
                     questionId=q.get("id") or f"{a['eid']}_{i}",
                     type=q["type"],
                     maxPoints=q["points"],
@@ -107,6 +109,38 @@ class Backend(Store):
                 if demo:
                     for n in base["studyNotes"]:
                         put("studyNotes", n["id"], n)
+
+            # One-time upgrade for existing demo databases. Never refill a reset database.
+            if demo and not get("config", "samples11"):
+                if not get("class", "11A8"):
+                    put("class", "11A8", {"teacher": "Giáo viên mẫu"})
+                if not get("user", "hs11a8"):
+                    put("user", "hs11a8", user("Học sinh 11A8", "student", "Hs@2026!", "11A8", "HS11A8"))
+                for eid, title, name, classes in [
+                    ("108", "Earth Hour Campaign", "11A8_108.xlsx", ["11A8"]),
+                    ("109", "ASEAN Youth Leadership Forum", "11A8_109.xlsx", ["11A8"]),
+                    ("CHUM01", "Tiếng Anh và KHTN", "Mau_Chum.txt", ["11A8","10A1"]),
+                ]:
+                    if get("exam", eid):
+                        continue
+                    items = parse((MAU/name).read_bytes(), name)
+                    put("exam", eid, dict(id=eid, title=f"{eid} · {title}", classes=classes,
+                        subject="Liên môn" if eid=="CHUM01" else "Tiếng Anh 11",
+                        durationMinutes=10 if eid=="CHUM01" else 30, items=items,
+                        owner="giaovien" if get("user","giaovien") else "admin",open=True,shuffleOptions=True))
+                put("config","samples11",True)
+
+    def reset_system(self, login, payload):
+        require(login=="admin" and payload.get("confirm")=="XOA TAT CA", "Xác nhận chưa đúng.")
+        with self.tx() as (run,get,put):
+            account=get("user",login)
+            require(account and account["role"]=="admin" and verify(account,payload.get("password","")), "Mật khẩu quản trị chưa đúng.")
+            run("DELETE FROM records")
+            put("user","admin",user(account["name"],"admin",payload["password"]))
+            settings=base["settings"]
+            put("config","ui",dict(settings=settings,rolePermissions=base["rolePermissions"]))
+            put("config","school",dict(title=settings["schoolName"],review=settings["allowStudentViewSolutions"],retake=settings["allowStudentRetake"]))
+            put("config","samples11",True)
 
     def settings(self):
         data = self.get("config", "ui")
@@ -175,6 +209,7 @@ class Backend(Store):
                     id=eid,
                     title=e["title"],
                     subject=e["subject"],
+                    shuffleOptions=bool(e.get("shuffleOptions")),
                     durationMinutes=e["durationMinutes"],
                     status="OPEN" if e["open"] else "CLOSED",
                     classIds=[ids[c] for c in e["classes"] if c in ids],
@@ -429,7 +464,7 @@ class Backend(Store):
                     id="USR_" + uid(),
                     gender=p["gender"],
                     dob=p["dob"],
-                    active=self.filename == "edu_demo.sqlite",
+                    active=False,
                 )
                 require(self.add_user(k, v), "Tên đăng nhập đã tồn tại.")
                 if not v["active"]:
@@ -446,6 +481,13 @@ class Backend(Store):
         require(
             u and u["active"] and u["hash"] == s.get("auth"), "Vui lòng đăng nhập lại."
         )
+        if op == "reset":
+            require(u["role"]=="admin")
+            self.reset_system(k,p)
+            s.pop("login",None)
+            s.pop("auth",None)
+            s.pop("initial",None)
+            return {"reset":True}
         if op == "change":
             self.change(k, u, p)
             s.auth = self.get("user", k)["hash"]
@@ -455,6 +497,12 @@ class Backend(Store):
         if op in ("login", "signup", "refresh"):
             return dict(login=k, state=self.state(k))
         eid = key(p["examId"])
+        if op == "preview":
+            require(u["role"] in ("teacher","admin"))
+            from store import attempt_items
+            e=self.get("exam",eid)
+            require(e)
+            return dict(questions=questions(attempt_items(e),eid))
         if op == "start":
             require(u["role"] == "student")
             a = self.get("attempt", self.start(k, eid))
