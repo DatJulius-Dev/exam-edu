@@ -1,3 +1,5 @@
+from access import policy, import_students, device_hash
+import secrets
 import json, time, datetime, re
 from store import Store, user, password, verify, uid, allowed, keywords
 from exam import MAU, parse, ROOT, score, label
@@ -39,6 +41,15 @@ def questions(items, eid, hide=False):
     return out
 
 
+def receipt(a):
+    return dict(
+        id=a["nonce"],
+        studentName=a["name"],
+        className=a["cls"],
+        submittedAt=dt(a["end"]),
+    )
+
+
 def submission(a, u, show):
     details = []
     essay = 0
@@ -49,8 +60,8 @@ def submission(a, u, show):
         if show:
             details.append(
                 dict(
-                    options=q.get("options",[]),
-                    content=q.get("content",""),
+                    options=q.get("options", []),
+                    content=q.get("content", ""),
                     questionId=q.get("id") or f"{a['eid']}_{i}",
                     type=q["type"],
                     maxPoints=q["points"],
@@ -76,6 +87,7 @@ def submission(a, u, show):
     return dict(
         id=a["nonce"],
         examId=a["eid"],
+        viaLink=bool(a.get("guest")),
         studentId=u,
         studentName=a["name"],
         className=a["cls"],
@@ -93,7 +105,10 @@ def submission(a, u, show):
     )
 
 
-class Backend(Store):
+from invites import Invites
+
+
+class Backend(Invites, Store):
     def setup(self, secret, demo):
         self.init(secret, demo)
         with self.tx() as (_, get, put):
@@ -115,35 +130,71 @@ class Backend(Store):
                 if not get("class", "11A8"):
                     put("class", "11A8", {"teacher": "Giáo viên mẫu"})
                 if not get("user", "hs11a8"):
-                    put("user", "hs11a8", user("Học sinh 11A8", "student", "Hs@2026!", "11A8", "HS11A8"))
+                    put(
+                        "user",
+                        "hs11a8",
+                        user("Học sinh 11A8", "student", "Hs@2026!", "11A8", "HS11A8"),
+                    )
                 for eid, title, name, classes in [
                     ("108", "Earth Hour Campaign", "11A8_108.xlsx", ["11A8"]),
                     ("109", "ASEAN Youth Leadership Forum", "11A8_109.xlsx", ["11A8"]),
-                    ("CHUM01", "Tiếng Anh và KHTN", "Mau_Chum.txt", ["11A8","10A1"]),
+                    ("CHUM01", "Tiếng Anh và KHTN", "Mau_Chum.txt", ["11A8", "10A1"]),
                 ]:
                     if get("exam", eid):
                         continue
-                    items = parse((MAU/name).read_bytes(), name)
-                    put("exam", eid, dict(id=eid, title=f"{eid} · {title}", classes=classes,
-                        subject="Liên môn" if eid=="CHUM01" else "Tiếng Anh 11",
-                        durationMinutes=10 if eid=="CHUM01" else 30, items=items,
-                        owner="giaovien" if get("user","giaovien") else "admin",open=True,shuffleOptions=True))
-                put("config","samples11",True)
+                    items = parse((MAU / name).read_bytes(), name)
+                    put(
+                        "exam",
+                        eid,
+                        dict(
+                            id=eid,
+                            title=f"{eid} · {title}",
+                            classes=classes,
+                            subject="Liên môn" if eid == "CHUM01" else "Tiếng Anh 11",
+                            durationMinutes=10 if eid == "CHUM01" else 30,
+                            items=items,
+                            owner="giaovien" if get("user", "giaovien") else "admin",
+                            open=True,
+                            shuffleOptions=True,
+                        ),
+                    )
+                put("config", "samples11", True)
 
     def reset_system(self, login, payload):
-        require(login=="admin" and payload.get("confirm")=="XOA TAT CA", "Xác nhận chưa đúng.")
-        with self.tx() as (run,get,put):
-            account=get("user",login)
-            require(account and account["role"]=="admin" and verify(account,payload.get("password","")), "Mật khẩu quản trị chưa đúng.")
+        require(
+            login == "admin" and payload.get("confirm") == "XOA TAT CA",
+            "Xác nhận chưa đúng.",
+        )
+        with self.tx() as (run, get, put):
+            account = get("user", login)
+            require(
+                account
+                and account["role"] == "admin"
+                and verify(account, payload.get("password", "")),
+                "Mật khẩu quản trị chưa đúng.",
+            )
             run("DELETE FROM records")
-            put("user","admin",user(account["name"],"admin",payload["password"]))
-            settings=base["settings"]
-            put("config","ui",dict(settings=settings,rolePermissions=base["rolePermissions"]))
-            put("config","school",dict(title=settings["schoolName"],review=settings["allowStudentViewSolutions"],retake=settings["allowStudentRetake"]))
-            put("config","samples11",True)
+            put("user", "admin", user(account["name"], "admin", payload["password"]))
+            settings = base["settings"]
+            put(
+                "config",
+                "ui",
+                dict(settings=settings, rolePermissions=base["rolePermissions"]),
+            )
+            put(
+                "config",
+                "school",
+                dict(
+                    title=settings["schoolName"],
+                    review=settings["allowStudentViewSolutions"],
+                    retake=settings["allowStudentRetake"],
+                ),
+            )
+            put("config", "samples11", True)
 
     def settings(self):
         data = self.get("config", "ui")
+        data["accessMode"] = policy(self.get)["mode"]
         data["sheetConnection"] = dict(
             isAuthorized=True, accountEmail="PostgreSQL" if self.url else "SQLite"
         )
@@ -337,6 +388,11 @@ class Backend(Store):
                 old = users.get(i)
                 obj = get("user", old) if old else None
                 own = i == profile_id
+                if own and not staff and v:
+                    require(
+                        v["fullName"] == obj["name"],
+                        "Hãy liên hệ giáo viên để sửa họ tên trong danh sách.",
+                    )
                 if not own:
                     require(
                         admin
@@ -393,10 +449,18 @@ class Backend(Store):
                     "Chỉ người tạo đề hoặc quản trị viên có thể sửa đề.",
                 )
                 if not e:
+                    put("invite", i, None)
                     put("exam", i, None)
                     continue
                 for q in e["items"]:
                     key(q["id"])
+                    if q.get("type") == "mcq" and e.get("status") == "OPEN":
+                        answer = q.get("correctAnswer")
+                        require(
+                            type(answer) is int
+                            and 0 <= answer < len(q.get("options", [])),
+                            "Đề thiếu đáp án. Hãy lưu nháp và duyệt trước khi mở.",
+                        )
                 e.update(
                     owner=prev["owner"] if prev else login,
                     classes=[names[c] for c in e["classIds"] if c in names],
@@ -441,6 +505,64 @@ class Backend(Store):
                 break
 
     def dispatch(self, s, op, p):
+        if "inviteToken" in s:
+            if op == "join":
+                a, e = self.join(s, p)
+                if "end" in a:
+                    return dict(result=receipt(a))
+                exam = dict(
+                    id=e["id"],
+                    title=a["title"],
+                    subject=e["subject"],
+                    durationMinutes=e["durationMinutes"],
+                    listeningScript=a["audio"],
+                    status="OPEN",
+                    classIds=[],
+                )
+                ui = self.settings()
+                return dict(
+                    login=a["login"],
+                    name=a["name"],
+                    cls=a["cls"],
+                    exam=exam,
+                    permissions=ui["rolePermissions"]["student"],
+                    run=self.run_data(a),
+                )
+            g = s.get("guest")
+            require(
+                g and op in ("draft", "submit", "alerts", "change"),
+                "Hãy mở lại liên kết đề.",
+            )
+            k = g["login"]
+            eid = g["eid"]
+            a = self.get("attempt", k + ":" + eid)
+            require(a and a["nonce"] == g["nonce"] and a.get("guest"))
+            student = self.get("user", k)
+            require(
+                student and student["active"] and student["role"] == "student",
+                "Tài khoản đã khóa.",
+            )
+            u = dict(role="student", id=k, name=a["name"])
+            if op == "alerts":
+                return self.alerts(u, k)
+            if op == "change":
+                # Only allow this guest's proctor alerts, never user or grade edits.
+                for change in p.get("cheatAlerts", []):
+                    v = change["value"]
+                    require(v and v.get("studentId") == k)
+                    v.update(
+                        studentName=a["name"],
+                        className=a["cls"],
+                        examId=eid,
+                        examTitle=a["title"],
+                    )
+                    change["id"] = key(change["id"])
+                    old = self.get("cheatAlerts", change["id"])
+                    require(not old or old["studentId"] == k)
+                self.change(k, u, dict(cheatAlerts=p.get("cheatAlerts", [])))
+                return {}
+            require(p.get("examId") == eid and p.get("nonce") == a["nonce"])
+            return self.save_answers(k, u, eid, p, op, guest=True)
         if op == "logout":
             s.pop("login", None)
             s.pop("auth", None)
@@ -474,6 +596,11 @@ class Backend(Store):
                 verify(u, p["password"]) and u["active"],
                 "Kiểm tra tài khoản, mật khẩu hoặc trạng thái cấp quyền.",
             )
+            if u["role"] == "student":
+                require(
+                    policy(self.get)["mode"] == "password",
+                    "Trường đang dùng link. Hãy mở đường dẫn giáo viên gửi.",
+                )
             s.login = k
             s.auth = u["hash"]
         k = s.get("login")
@@ -481,13 +608,42 @@ class Backend(Store):
         require(
             u and u["active"] and u["hash"] == s.get("auth"), "Vui lòng đăng nhập lại."
         )
+        if op == "mode":
+            require(u["role"] == "admin" and p["mode"] in ("password", "link"))
+            with self.tx() as (_, get, put):
+                get("config", "ui")
+                if policy(get)["mode"] != p["mode"]:
+                    put("config", "access", dict(mode=p["mode"], version=uid()))
+            return {"mode": p["mode"]}
+        if op == "ackRoster":
+            return {}
+        if op == "roster":
+            return import_students(self, k, u, p["rows"])
+        if u["role"] == "student" and op not in ("draft", "submit", "alerts", "change"):
+            require(
+                policy(self.get)["mode"] == "password",
+                "Trường đang dùng link. Hãy mở đường dẫn giáo viên gửi.",
+            )
+        if op == "parseWord":
+            from word_import import upload_word
+
+            require(
+                u["role"] == "admin"
+                or (
+                    u["role"] == "teacher"
+                    and self.settings()["rolePermissions"]["teacher"]["canImportExams"]
+                )
+            )
+            return upload_word(p.get("data"))
+        if op == "share":
+            return self.share(k, u, p)
         if op == "reset":
-            require(u["role"]=="admin")
-            self.reset_system(k,p)
-            s.pop("login",None)
-            s.pop("auth",None)
-            s.pop("initial",None)
-            return {"reset":True}
+            require(u["role"] == "admin")
+            self.reset_system(k, p)
+            s.pop("login", None)
+            s.pop("auth", None)
+            s.pop("initial", None)
+            return {"reset": True}
         if op == "change":
             self.change(k, u, p)
             s.auth = self.get("user", k)["hash"]
@@ -498,23 +654,40 @@ class Backend(Store):
             return dict(login=k, state=self.state(k))
         eid = key(p["examId"])
         if op == "preview":
-            require(u["role"] in ("teacher","admin"))
+            require(u["role"] in ("teacher", "admin"))
             from store import attempt_items
-            e=self.get("exam",eid)
+
+            e = self.get("exam", eid)
             require(e)
-            return dict(questions=questions(attempt_items(e),eid))
+            return dict(questions=questions(attempt_items(e), eid))
         if op == "start":
             require(u["role"] == "student")
-            a = self.get("attempt", self.start(k, eid))
-            return dict(
-                nonce=a["nonce"],
-                questions=questions(a["items"], eid, True),
-                answers=a["answers"],
-                flags=a.get("flags", {}),
-                tabs=a["tabs"],
-                seq=a["seq"],
-                remaining=max(0, a["deadline"] - time.time()),
+            device = device_hash(
+                p.get("device") or s.setdefault("device", secrets.token_hex(24))
             )
+            a = self.get("attempt", self.start(k, eid, device))
+            s.setdefault("started", {})[eid] = a["nonce"]
+            return self.run_data(a)
+        require(
+            u["role"] == "student"
+            and s.get("started", {}).get(eid) == p.get("nonce")
+            and p.get("nonce")
+        )
+        return self.save_answers(k, u, eid, p, op)
+
+    def run_data(self, a):
+        eid = a["eid"]
+        return dict(
+            nonce=a["nonce"],
+            questions=questions(a["items"], eid, True),
+            answers=a["answers"],
+            flags=a.get("flags", {}),
+            tabs=a["tabs"],
+            seq=a["seq"],
+            remaining=max(0, a["deadline"] - time.time()),
+        )
+
+    def save_answers(self, k, u, eid, p, op, guest=False):
         if op in ("draft", "submit"):
             a = self.get("attempt", k + ":" + eid)
             require(a and a["nonce"] == p["nonce"])
@@ -545,12 +718,15 @@ class Backend(Store):
                 ),
             )
             if "end" in a:
+                if guest:
+                    return dict(result=receipt(a))
                 ui = self.settings()
                 return dict(
                     result=submission(
                         a,
                         u.get("id", k),
-                        ui["settings"]["allowStudentViewSolutions"]
+                        not guest
+                        and ui["settings"]["allowStudentViewSolutions"]
                         and ui["rolePermissions"]["student"]["canViewSolutions"],
                     )
                 )

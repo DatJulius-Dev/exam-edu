@@ -1,0 +1,104 @@
+#entry[hidden],#entry [hidden],#shareBox [hidden],#shareExam[hidden],#curtain[hidden]{display:none!important}
+#curtain,#entry{position:fixed;inset:0;z-index:500;display:flex;overflow:auto;background:radial-gradient(ellipse at 12% 14%,#dedfff,transparent 47%),radial-gradient(ellipse at 85% 92%,#caf5ee,transparent 39%),#f3f6ff;color:#142445}
+#curtain{align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#4137c9}
+.entry-wrap{margin:auto;width:min(900px,100%);padding:28px 18px 54px}
+.school-line,.shareHead,.shareBtns,.qrWrap,.checkRow,#shareClasses label{display:flex;align-items:center;gap:10px}
+.school-line{font-size:14px;font-weight:800;margin:0 0 22px 4px}
+.mark{color:white;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#4138db,#127da5);font-size:22px;font-weight:900;width:36px;height:36px;flex:none}
+.entry-panel{background:white;display:grid;grid-template-columns:46% 1fr;box-shadow:0 24px 75px -34px #21266365;border-radius:28px;overflow:hidden;animation:arrive .34s ease-out}
+@keyframes arrive{from{transform:translateY(10px);opacity:.3}}
+.ticket{padding:46px 34px 22px;color:white;background:radial-gradient(circle at 10% 100%,#128aa7,transparent 51%),linear-gradient(146deg,#232265,#4233bb 58%,#1d5aa0);display:flex;flex-direction:column;align-items:flex-start}
+.eyebrow{font-weight:800;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+.ticket .eyebrow{color:#abfff2}
+.ticket h1{color:white;font-size:clamp(25px,3vw,35px);font-weight:800;letter-spacing:-.035em;line-height:1.22;overflow-wrap:anywhere;max-width:100%;margin:16px 0}
+#joinFacts{font-weight:600;font-size:14px;white-space:pre-wrap;color:#eef1ff;margin-bottom:14px}
+.folio{margin-top:auto;width:100%}
+.tick{animation:drift 4s ease-in-out infinite}
+@keyframes drift{50%{transform:translateY(-7px)}}
+.entry-content{padding:44px 38px;align-self:center;min-width:0}
+#entry h2,#shareBox h2{font-size:24px;font-weight:800;line-height:1.28;letter-spacing:-.035em;color:#192747}
+#entry p,#shareBox p{font-size:14px;line-height:1.6;margin-top:8px;color:#52637c}
+#entry label,#shareBox label,#shareBox legend{display:block;font-weight:700;font-size:13px;margin:18px 0 7px}
+#entry input,#entry select,#examUrl{font:inherit;font-size:16px;display:block;width:100%;padding:13px 14px;background:#f9fbff;border:1px solid #d5dff0;border-radius:12px;color:#162843}
+#entry :is(input,select):focus,#examUrl:focus{outline:3px solid #e2e7ff;border-color:#5262df}
+#entry .notice,#shareBox .notice{font-size:12px;margin-top:16px}
+.mainAction,#shareExam{border-radius:12px;padding:13px 16px;background:linear-gradient(110deg,#4940de,#3b53cd);font-size:14px;color:white;font-weight:750;box-shadow:0 6px 15px -8px #3a3fbc99;transition:transform .16s}
+.mainAction{width:100%;margin-top:20px}
+.mainAction span{float:right;font-size:18px;line-height:20px}
+.mainAction:hover,#shareExam:hover{transform:translateY(-2px)}
+.mainAction:disabled{opacity:.6}
+#receiptScore{font-weight:900;font-size:40px;color:#007567;margin:22px 0;letter-spacing:-.04em}
+#receiptName,#shareTitle{overflow-wrap:anywhere}
+#joinError:not(:empty),#shareMessage:not(:empty),#sure{color:#9b3525;font-size:13px;margin-top:12px}
+#shareMessage:not(:empty){color:#216176}
+#shareBox{margin:auto;width:min(500px,94vw);color:#192747;background:white;max-height:92dvh;border-radius:24px;box-shadow:0 20px 80px #10153238;overflow:auto}
+#shareBox[open]{animation:arrive .22s ease-out}
+#shareBox::backdrop{background:#12193799}
+.shareHead{padding:21px 24px;justify-content:space-between;background:linear-gradient(115deg,#e4ebff,#dcf8f5)}
+.shareHead .eyebrow{color:#206a76;margin-bottom:4px}
+.closeShare{background:white;font-size:23px;border-radius:50%;width:36px;height:36px}
+.shareBody{padding:22px 24px}
+#shareClasses{display:flex;flex-wrap:wrap;gap:7px}
+#shareClasses label,#shareBox .checkRow{display:flex;gap:8px}
+#shareClasses label{margin:0;background:#f1f5ff;border-radius:10px;padding:10px}
+#shareBox input[type=checkbox]{accent-color:#4e46ce;width:16px;height:16px}
+.qrWrap{margin:15px 0;gap:16px}
+#qrOutput{flex:0 0 42%}
+#qrOutput img{width:100%;image-rendering:pixelated}
+#saveQR,#sure button{color:#3846be;font-weight:700;margin-top:8px;font-size:14px}
+#examUrl{font-size:13px}
+#shareBox #addressNote{font-size:12px;color:#8d491d}
+.shareBtns{margin-top:15px}
+.shareBtns button{margin:0;flex:1}
+#revoke,#sure #confirmRevoke{color:#a72a40;background:#fff1f2;font-weight:700;font-size:13px;border-radius:12px;padding:13px}
+#shareExam{display:inline-flex;align-items:center;gap:8px;font-size:13px;background:linear-gradient(125deg,#00695e,#057ca6);padding:10px 16px}
+.guest #leftSidebarNav,.guest #btnExitExamRoom,.guest #btnSimulateCheatEvent,.guest header,.guest #appFooterContact,.guest #mobileBottomNavBar{display:none!important}
+.guest main{max-width:1160px!important;margin:auto}
+body:not(.dark-mode) main section>div.bg-white,body:not(.dark-mode) #examQuestionsRenderArea>div{border-color:#dfe6f4;box-shadow:0 9px 32px -20px #17295042}
+body:not(.dark-mode) #studentExamCardsGrid>div{border-top:3px solid #6366ee}
+body:not(.dark-mode) #studentExamCardsGrid>div:nth-child(even){border-top-color:#0a9b93}
+body:not(.dark-mode) .option-card:hover{border-color:#7e88e7}
+body:not(.dark-mode) #examQuestionsRenderArea .option-card.bg-indigo-50\/90{background:#edf0ff}
+#mainNavContainer button{transition:background-color .15s,box-shadow .16s}
+#mainNavContainer .bg-indigo-600{background:linear-gradient(115deg,#4734cc,#3d59ca);box-shadow:0 5px 13px -7px #28248fb0}
+#examQuestionsRenderArea .animate-fade-up{animation-duration:.16s}
+#mainNavContainer button,#studentExamCardsGrid button,.option-card{touch-action:manipulation}
+@media(max-width:690px){
+.entry-wrap{max-width:490px;padding:16px 14px 30px}
+.entry-panel{grid-template-columns:1fr;border-radius:22px}
+.ticket{padding:24px 22px;position:relative}
+.folio{display:none}
+.ticket h1{margin:10px 0}
+#joinFacts{margin-bottom:0}
+.school-line{margin:0 0 12px;font-size:12px}
+.entry-content{padding:25px 22px}
+#entry h2,#shareBox h2{font-size:21px}
+.shareBody,.shareHead{padding:18px}
+.qrWrap{gap:8px}
+#shareBox p{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:0s!important;scroll-behavior:auto!important}}
+#accessCard,#issuedBox{border:1px solid #d6e0ff;border-radius:20px;background:linear-gradient(125deg,#f1f4ff,#f5fffe);padding:22px;color:#1e2553;font-size:14px;line-height:1.6}
+#issuedBox{margin:auto;width:min(92vw,490px)}
+#issuedBox::backdrop{background:#13194199}
+#accessCard h3,#issuedBox h2{font-size:19px;font-weight:800;margin:4px 0 12px}
+.modeGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:12px}
+.modeGrid label{border:2px solid #e7ebf9;border-radius:15px;padding:16px;background:white;cursor:pointer}
+.modeGrid label:has(input:checked){border-color:#5044de;box-shadow:0 5px 14px #312bbb12}
+.modeGrid input{accent-color:#5044de;margin-right:9px}
+.modeGrid span,#accessCard p,#issuedBox p{display:block;color:#52617a;font-size:13px;margin:8px 0}
+#applyMode,#issuedBox button{margin:8px 8px 0 0;padding:10px 16px;border-radius:12px;color:white;background:#493fd7;font-weight:700}
+#issuedBox #closeIssued{background:#e0e7ff;color:#383477}
+#wordPanel,#reviewWord{padding:16px;border-radius:16px;border:1px solid #d7deff;background:#f5f7ff;color:#17275d;font-size:13px}
+#reviewWord{margin:auto;width:min(94vw,680px);max-height:90dvh;overflow:auto}
+#reviewWord::backdrop{background:#111a40aa}
+#wordPanel label,#reviewWord h3{font-weight:800;font-size:15px}
+#wordPanel select,#reviewWord select,#pasteKeys{padding:7px;border:1px solid #c6d2fe;border-radius:8px;background:white}
+#wordVersion{display:block;width:100%;margin:8px 0}
+#wordPanel button,#reviewWord button,#reviewBtn{font-size:12px;color:white;background:#4338ca;border-radius:10px;padding:9px 12px;font-weight:700;margin:6px 5px 0 0}
+#wordPanel [hidden],#wordPanel[hidden]{display:none!important}
+#reviewWord p,#wordStatus{margin:10px 0;line-height:1.5}
+#wordGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:15px 0}
+#wordGrid label{display:flex;align-items:center;justify-content:space-between;background:white;padding:4px 8px;border-radius:8px}
+#reviewWord button:disabled{opacity:.45}
+#reviewWord #publishWord{background:#087864}

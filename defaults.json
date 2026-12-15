@@ -5,7 +5,7 @@
     "tfScoringRule": "EQUAL",
     "essayMode": "SMART_RUBRIC",
     "allowStudentViewSolutions": true,
-    "allowStudentRetake": true,
+    "allowStudentRetake": false,
     "darkMode": false,
     "contactPhone": "0905.888.999 (Zalo Hỗ trợ Phòng thi)",
     "contactEmail": "lehoangnam@tantru.edu.vn",

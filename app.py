@@ -43,9 +43,18 @@ if url and not secret:
     st.stop()
 db = connect(url, secret)
 s = st.session_state
+token = st.query_params.get("de")
+if s.get("inviteToken") != token:
+    for field in ("guest", "login", "auth", "initial", "reply", "inviteToken"):
+        s.pop(field, None)
+    if token is not None:
+        s["inviteToken"] = token
 if "initial" not in s:
     s.initial = dict(
-        classes=db.classes(),
+        classes=db.classes() if token is None else [],
+        invite=db.invite_info(token) if token is not None else None,
+        publicUrl=env("PUBLIC_URL") if token is None else "",
+        lan=env("EDUEXAM_LAN") if token is None else "",
         settings=db.settings()["settings"],
         storage="PostgreSQL" if url else "SQLite",
         demo=not secret,

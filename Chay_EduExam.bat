@@ -12,7 +12,12 @@ if errorlevel 1 goto fail
 :install
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt
 if errorlevel 1 goto fail
+if /I "%~1"=="lan" goto lan
 ".venv\Scripts\python.exe" -m streamlit run app.py --server.address localhost
+if errorlevel 1 goto fail
+exit /b
+:lan
+".venv\Scripts\python.exe" lan.py
 if errorlevel 1 goto fail
 exit /b
 :fail

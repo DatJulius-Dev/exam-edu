@@ -7,11 +7,11 @@
   <title>EduExam Pro — Hệ thống Quản lý Lớp học & Kiểm tra Trực tuyến</title>
   <link rel="stylesheet" href="tailwind.css">
   <link rel="stylesheet" href="fonts.css">
-  <script src="xlsx.full.min.js"></script>
-  <script src="mammoth.browser.min.js"></script>
+  
+  
   <script src="bridge.js"></script>
 
-  <script src="roster.js"></script>
+  
   <style>
     * { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
     body {
@@ -485,8 +485,82 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
 .resetAction{background:#ae213e!important;color:white!important}
 #resetDialog p{margin:10px 0 15px}
 @media(max-width:760px){body.ambient-bg{scroll-padding-top:68px}#loginModal{align-items:flex-start}}
-</style></head>
+</style><link rel="stylesheet" href="invite.css">
+
+<script defer src="word.js"></script><script defer src="invite.js"></script>
+</head>
 <body class="ambient-bg min-h-screen flex flex-col text-slate-800">
+
+<div id="curtain">EduExam Pro</div>
+<section id="entry" hidden>
+  <div class="entry-wrap">
+    <div class="school-line"><span class="mark">E</span><span id="joinSchool"></span></div>
+    <div class="entry-panel">
+      <div class="ticket">
+        <div class="eyebrow" id="joinSubject">PHÒNG THI TRỰC TUYẾN</div>
+        <h1 id="joinTitle">Đang mở đề…</h1>
+        <div id="joinFacts"></div>
+        <svg viewBox="0 0 368 198" class="folio" aria-hidden="true">
+          <defs><linearGradient id="pg" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#bfd8ff"/></linearGradient></defs>
+          <ellipse cx="177" cy="114" rx="163" ry="52" transform="rotate(-16 177 114)" fill="none" stroke="#99c6ff" stroke-dasharray="4 6"/>
+          <g transform="rotate(-9 184 113)">
+            <rect x="90" y="51" width="175" height="136" rx="15" fill="#14186e" opacity=".26"/>
+            <rect x="90" y="42" width="175" height="136" rx="15" fill="#779fff"/>
+            <rect x="98" y="36" width="160" height="132" rx="11" fill="url(#pg)"/>
+            <rect x="145" y="28" width="66" height="18" rx="7" fill="#4be4d3"/>
+            <path d="M119 69h86M119 82h54" stroke="#4045ab" stroke-width="6" stroke-linecap="round"/>
+            <g fill="#d6e4ff" stroke="#a8bced" stroke-width="1.5"><circle cx="124" cy="105" r="6"/><circle cx="124" cy="124" r="6"/><circle cx="124" cy="143" r="6"/></g>
+            <path d="M141 105h76M141 124h58M141 143h68" stroke="#91a6dd" stroke-width="5" stroke-linecap="round"/>
+            <path d="M119 123l5 5 10-13" stroke="#078a86" stroke-width="4" fill="none"/>
+          </g>
+          <g class="tick"><circle fill="#19c8b1" cx="262" cy="68" r="33"/><path d="M247 68l10 10 20-22" fill="none" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <path fill="#ffdf7b" d="M50 67l4 13 13 4-13 4-4 13-4-13-13-4 13-4ZM310 130l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/>
+        </svg>
+      </div>
+      <div class="entry-content">
+        <form id="joinForm">
+          <h2>Thông tin dự thi</h2>
+          <p>Nhập đúng họ tên và lớp để giáo viên ghi nhận bài.</p>
+          <label for="pupilName">Họ và tên</label>
+          <input id="pupilName" autocomplete="name" maxlength="80" required placeholder="Ví dụ Nguyễn Minh An">
+          <label id="clsLabel" for="pupilClass">Lớp</label>
+          <input id="pupilClass" maxlength="40" required placeholder="Ví dụ 11A8">
+          <select id="chooseClass" hidden></select>
+          <div id="duplicateName" hidden><label for="studentCode">Mã học sinh</label><input id="studentCode" maxlength="80" placeholder="Mã do nhà trường cấp"></div><div role="alert" id="joinError"></div>
+          <button class="mainAction" id="enterExam">Bắt đầu làm bài <span>→</span></button>
+          <p class="notice">Đồng hồ bắt đầu khi bạn bấm nút. Nếu mất kết nối, mở lại link bằng trình duyệt này và nhập đúng thông tin cũ.</p>
+        </form>
+        <div id="receipt" hidden aria-live="polite"><h2 id="receiptTitle"></h2><p id="receiptName"></p><div id="receiptScore"></div><p id="receiptTime"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<dialog id="issuedBox"><div class="eyebrow">DANH SÁCH LỚP</div><h2>Đã lưu danh sách</h2><p id="issuedInfo"></p><p>Chỉ tải được mật khẩu mới trong cửa sổ này. Hãy lưu tệp ở nơi riêng tư và gửi riêng từng em. Không gửi cả tệp vào nhóm lớp.</p>
+<button id="getIssued">Tải Excel tài khoản</button> <button id="closeIssued">Đã lưu tệp • Đóng</button></dialog>
+<dialog id="shareBox" aria-labelledby="shareHeading">
+  <div class="shareHead"><div><div class="eyebrow">GIAO BÀI NHANH</div><h2 id="shareHeading">Gửi đề cho học sinh</h2></div>
+    <button type="button" aria-label="Đóng" class="closeShare" onclick="el('shareBox').close()">×</button></div>
+  <div class="shareBody">
+    <strong id="shareTitle"></strong>
+    <div id="shareSetup" hidden>
+      <p>Học sinh chỉ nhập họ tên và lớp. Không cần tạo tài khoản.</p>
+      <label class="checkRow"><input type="checkbox" id="anyClass"> Tất cả lớp trong danh sách trường • học sinh tự nhập lớp</label>
+      <fieldset id="classScope"><legend>Chọn lớp được vào bằng link</legend><div id="shareClasses"></div></fieldset>
+      <button id="makeLink" class="mainAction">Tạo link và mã QR</button>
+    </div>
+    <div id="shareReady" hidden>
+      <p id="linkScope"></p>
+      <div class="qrWrap"><div id="qrOutput"></div><div><b>Quét mã để làm bài</b><p>Chiếu mã này trên lớp hoặc gửi link vào nhóm học sinh.</p><button id="saveQR">Tải mã QR ↓</button></div></div>
+      <label for="examUrl">Đường dẫn đề thi</label>
+      <input id="examUrl" readonly onclick="this.select()">
+      <p id="addressNote"></p>
+      <div class="shareBtns"><button class="mainAction" id="copyLink">Sao chép link</button><button id="revoke">Thu hồi link</button></div>
+      <div id="sure" hidden>Học sinh đang làm vẫn nộp được bài. Link cũ sẽ không cho vào lại.<br><button id="confirmRevoke">Xác nhận thu hồi</button> <button onclick="el('sure').hidden=true">Hủy</button></div>
+    </div>
+    <div id="shareMessage" role="status"></div>
+    <p class="notice">Hệ thống đối chiếu họ tên và lớp, mỗi hồ sơ chỉ được làm một lần. Người biết tên bạn cùng lớp vẫn có thể mạo danh. Sau khi nộp chỉ hiện mã bài.</p>
+  </div>
+</dialog>
 
   <!-- MAIN HEADER (Clickable Logo -> Home, Theme Toggle, Unified Account Dropdown) -->
   <header class="gradient-header text-white shadow-lg sticky top-0 z-30">
@@ -943,6 +1017,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <select id="adminExamSelect" aria-label="Chọn đề kiểm tra để quản lý câu hỏi" class="text-xs font-semibold border border-indigo-200 rounded-xl px-3.5 py-2 bg-indigo-50/70 text-indigo-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 max-w-xs"></select>
+              <span id="modeBadge" class="text-xs text-indigo-700 font-bold"></span><button id="shareExam" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l4-4a5 5 0 0 0-7-7l-2.3 2.3M14 11a5 5 0 0 0-7.5-.5l-4 4a5 5 0 0 0 7 7l2.3-2.3"/></svg>Chia sẻ đề</button>
               <button id="btnOpenAddExamModal" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
                 Tạo Đề kiểm tra mới
               </button>
@@ -1455,6 +1530,16 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
             </button>
           </div>
 
+          <div id="accessCard">
+            <div class="eyebrow">QUYỀN VÀO PHÒNG THI</div>
+            <h3>Học sinh vào thi bằng cách nào?</h3>
+            <div class="modeGrid">
+              <label><input type="radio" name="mode" value="password" id="passwordMode"><b>Tài khoản và mật khẩu</b><span>Giao đề theo tài khoản. Tải thông tin đăng nhập khi nhập danh sách lớp.</span></label>
+              <label><input type="radio" name="mode" value="link" id="linkMode"><b>Link hoặc mã QR</b><span>Đối chiếu tên và lớp với danh sách. Không hiện điểm sau khi nộp.</span></label>
+            </div>
+            <p>Áp dụng cho toàn trường. Đổi chế độ sẽ vô hiệu hóa link cũ. Chỉ đổi sau khi các lớp đã nộp bài.</p>
+            <button type="button" id="applyMode" onclick="saveMode()">Áp dụng chế độ</button> <strong id="modeStatus" role="status"></strong>
+          </div>
           <form id="systemSettingsForm" class="space-y-6">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -1882,7 +1967,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
         </div>
 
         <div>
-          <label for="profilePasswordInput" class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu mới</label>
+          <label for="profilePasswordInput" class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu mới (không bắt buộc)</label>
           <input id="profilePasswordInput" type="password" placeholder="Để trống nếu giữ mật khẩu cũ" class="w-full text-xs border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
@@ -2347,6 +2432,14 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
   </div>
 
   <!-- ==================== MODAL 9: ADAPTIVE IMPORT EXAM & QUESTIONS FROM WORD (.DOCX) / EXCEL (.XLSX) ==================== -->
+  <dialog id="reviewWord">
+    <button onclick="el('reviewWord').close()" class="float-right">Đóng</button>
+    <h3 id="reviewName"></h3>
+    <p>Chọn đáp án theo thứ tự gốc hoặc dán chuỗi chữ A–D. Có thể ngăn cách bằng dấu cách, dấu phẩy hoặc xuống dòng.</p>
+    <input id="pasteKeys" placeholder="Ví dụ ABCD ACBD" aria-label="Chuỗi đáp án"><button id="fillKeys">Điền đáp án</button>
+    <div id="wordGrid"></div><p id="keyProgress"></p>
+    <button id="keepWord">Lưu nháp</button><button id="publishWord">Lưu và mở đề</button>
+  </dialog>
   <div id="importExamModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full p-6 animate-scale-pop border border-slate-100 max-h-[92vh] overflow-y-auto space-y-5">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -2407,7 +2500,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
 
         <div class="flex flex-col sm:flex-row items-center gap-3 pt-1">
           <input
-            id="importFileInput"
+            id="importFileInput" multiple title="Có thể chọn nhiều tệp .docx cùng lúc"
             type="file"
             accept=".docx,.xlsx,.xls,.csv,.txt"
             aria-label="Chọn file Word hoặc Excel để import đề bài"
@@ -2416,6 +2509,13 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
         </div>
       </div>
 
+      <div id="wordPanel" hidden>
+        <label for="wordVersion">Đề trong tệp Word</label>
+        <select id="wordVersion"></select>
+        <p id="wordStatus" role="status"></p>
+        <label id="mergePanel" hidden><input type="checkbox" id="mergeWord"> <span id="mergeText"></span></label>
+        <button type="button" id="wordBatch">Lưu tất cả thành các đề nháp riêng</button>
+      </div>
       <div class="space-y-2">
         <div class="flex items-center justify-between">
           <span class="text-xs font-extrabold text-slate-800">Bước 3: Xem trước danh sách câu hỏi đã bóc tách thích nghi</span>
@@ -2705,8 +2805,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
           </span>
           <h3 class="text-lg font-extrabold text-slate-900 mt-1">Import Danh sách Lớp &amp; Tài khoản Học sinh (.XLSX, .CSV, .DOCX)</h3>
           <p class="text-xs text-slate-500 mt-0.5">
-            Hệ thống tự động nhận diện các cột <strong>Họ và tên</strong> (hoặc ghép cột <strong>Họ đệm + Tên</strong>), <strong>Mã HS</strong>, <strong>Lớp</strong>, <strong>Ngày sinh</strong>, <strong>Giới tính</strong>, <strong>Tài khoản</strong>, <strong>Mật khẩu</strong> và tạo lớp mới nếu chưa có. Điền MatKhau cho học sinh mới. Khi cập nhật, giữ nguyên MaHS, TaiKhoan và để trống MatKhau để giữ mật khẩu cũ.
-          </p>
+            Cần họ tên và lớp. Nên có MaHS cố định, bắt buộc nếu trùng tên. Hệ thống tự tạo tên đăng nhập và mật khẩu dạng Hs1@1234 theo STT cho học sinh mới (nếu thiếu STT thì đếm theo từng lớp trong tệp), bỏ qua cột tài khoản và mật khẩu cũ trong tệp. Tải Excel sau khi xác nhận. Nhập lại cùng mã sẽ giữ mật khẩu.</p>
         </div>
         <button id="closeImportRosterModalBtn" type="button" class="text-slate-500 hover:text-slate-800 text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100">Đóng</button>
       </div>
@@ -2927,7 +3026,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
     }
 
     function assigned(ex,u=currentUser) {
-      if (u.role==='admin'||u.role==='teacher') return true;
+      if (u.role==='admin'||u.role==='teacher') return ex.status!=='CLOSED';
       const classes=new Set([u.classId,...(u.classIds||[])].filter(Boolean).map(String));
       return u.role==='student' && u.status==='ACTIVE' && (ex.status||'OPEN')==='OPEN' &&
         ((u.allowedExams||[]).map(String).includes(String(ex.id)) || (ex.classIds||[]).some(id=>classes.has(String(id))));
@@ -3089,7 +3188,11 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
         r: 2 + Math.random() * 2.5
       }));
 
-      function drawHeroNetwork() {
+      let lastPaint=0;
+      const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function drawHeroNetwork(now=performance.now()) {
+        if(lastPaint && now-lastPaint<32){homeHeroAnimFrameId=requestAnimationFrame(drawHeroNetwork);return}
+        lastPaint=now;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         nodes.forEach(n => {
           n.x += n.vx;
@@ -3122,7 +3225,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
         });
 
         if (activeTab === 'view-home') {
-          homeHeroAnimFrameId = requestAnimationFrame(drawHeroNetwork);
+          if(!still) homeHeroAnimFrameId = requestAnimationFrame(drawHeroNetwork);
         }
       }
 
@@ -3157,7 +3260,11 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
       let angleX = 0.32;
       let hue = 215;
 
-      function renderSphere() {
+      let lastPaint=0;
+      const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function renderSphere(now=performance.now()) {
+        if(lastPaint && now-lastPaint<32){sphereAnimFrameId=requestAnimationFrame(renderSphere);return}
+        lastPaint=now;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         const cx = canvas.width / 2;
         const cy = canvas.height / 2;
@@ -3216,7 +3323,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
           ctx.fill();
         });
 
-        sphereAnimFrameId = requestAnimationFrame(renderSphere);
+        if(!still) sphereAnimFrameId = requestAnimationFrame(renderSphere);
       }
 
       renderSphere();
@@ -3305,7 +3412,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
       }
       const modal = document.getElementById('profileModal');
       document.getElementById('profileUsernameReadonly').value = `${currentUser.username} • ${getRoleLabel(currentUser.role)}`;
-      document.getElementById('profileFullNameInput').value = currentUser.fullName || '';
+      el('profileFullNameInput').readOnly=currentUser.role==='student';document.getElementById('profileFullNameInput').value = currentUser.fullName || '';
       document.getElementById('profileGenderSelect').value = currentUser.gender || 'Nam';
       document.getElementById('profileDobInput').value = currentUser.dob || '';
       document.getElementById('profilePasswordInput').value='';
@@ -3790,7 +3897,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
 
         return `
           <tr class="hover:bg-slate-50/90 transition">
-            <td class="py-3 px-3 font-mono font-bold text-slate-700">${escapeHtml(st.code)}</td>
+            <td class="py-3 px-3 font-mono font-bold text-slate-700">${escapeHtml(st.code||"Tự cấp")}</td>
             <td class="py-3 px-3">
               <div class="font-bold text-slate-900">${escapeHtml(st.fullName)}</div>
               <div class="text-[11px] text-slate-400">${escapeHtml(st.gender)} • NS: ${escapeHtml(st.dob || '—')}</div>
@@ -3800,7 +3907,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
               ${classDisplayHtml}
             </td>
             <td class="py-3 px-3 font-mono">
-              <span class="font-bold text-indigo-700">${escapeHtml(st.username)}</span>
+              <span class="font-bold text-indigo-700">Sau khi lưu</span>
               <span class="text-slate-400"> / </span>
               <span class="text-slate-600">••••••</span>
             </td>
@@ -4011,11 +4118,12 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
 
       examSelect.innerHTML = appState.exams.map(ex => `
         <option value="${ex.id}" ${ex.id === currentSelectedExamId ? 'selected' : ''}>
-          [${escapeHtml(ex.subject)}] ${escapeHtml(ex.title)}
+          ${ex.status==="CLOSED"?"[NHÁP] ":""}[${escapeHtml(ex.subject)}] ${escapeHtml(ex.title)}
         </option>
       `).join('');
 
       const activeExam = appState.exams.find(e => e.id === examSelect.value) || appState.exams[0];
+      el('modeBadge').textContent=appState.accessMode==='link'?'Vào bằng link':'Vào bằng tài khoản';el('shareExam').hidden=activeExam?.status==='CLOSED'||appState.accessMode!=='link'||!activeExam || (currentUser.role!=='admin'&&activeExam.createdBy!==currentUser.username);
       if (!activeExam) return;
 
       const examQuestions = appState.questions.filter(q => q.examId === activeExam.id);
@@ -4037,6 +4145,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
             </div>
             <div class="text-base font-extrabold text-slate-900 mt-0.5">${escapeHtml(activeExam.title)}</div>
             <p class="text-xs font-bold text-indigo-700 mt-1">${activeExam.shuffleOptions?'Trộn A–D theo lượt thi':'Giữ thứ tự A–D'} · Tùy chỉnh trong Sửa đề</p>
+            ${activeExam.status==='CLOSED'?'<button id="reviewBtn" type="button" onclick="reviewWord()">Đề nháp · Duyệt đáp án và mở đề</button>':''}
             ${['108','109'].includes(activeExam.id)?'<p class="text-xs text-rose-700 mt-1">Đề thử 11A8 · Đáp án suy ra từ đề, cần giáo viên duyệt trước khi chấm thật.</p>':''}
             <div class="text-xs text-slate-600 mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
               <span>Lớp được phân quyền: <strong>${escapeHtml(classNames || 'Chưa giao theo lớp')}</strong></span>
@@ -4126,9 +4235,9 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
           answerPreviewHtml = `
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 text-xs">
               ${(q.options || []).map((opt, oIdx) => `
-                <div class="p-2.5 rounded-xl border ${Number(q.correctAnswer) === oIdx ? 'bg-emerald-50 border-emerald-300 font-bold text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-700'}">
+                <div class="p-2.5 rounded-xl border ${q.correctAnswer!=null && Number(q.correctAnswer) === oIdx ? 'bg-emerald-50 border-emerald-300 font-bold text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-700'}">
                   <span class="inline-block w-5 font-extrabold">${letters[oIdx] || ''}.</span> ${rich(opt)}
-                  ${Number(q.correctAnswer) === oIdx ? '<span class="ml-1 text-emerald-700">(Đáp án đúng)</span>' : ''}
+                  ${q.correctAnswer!=null && Number(q.correctAnswer) === oIdx ? '<span class="ml-1 text-emerald-700">(Đáp án đúng)</span>' : ''}
                 </div>
               `).join('')}
             </div>
@@ -4537,7 +4646,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
       }
     }
 
-    async function startExamSession(examId) {
+    async function startExamSession(examId,providedRun=null) {
       const exam = appState.exams.find(e => e.id === examId);
       if (!exam) return;
 
@@ -4573,7 +4682,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
       }
       if(!isStaff){
         try{
-          run=await rpc('start',{examId})
+          run=providedRun||await rpc('start',{examId,device:deviceKey()})
           restoredAnswers=oldAnswers(run);restoredFlagged=run.flags;questions=run.questions
         }catch(err){failed(err);return}
       }
@@ -5193,7 +5302,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
       renderTeacherProctoringCenter();
       const clsSelect = document.getElementById('submissionClassFilter');
       const currentVal = clsSelect.value || 'ALL';
-      clsSelect.innerHTML = `<option value="ALL">Tất cả các lớp</option>` + appState.classes.map(c => `
+      clsSelect.innerHTML = `<option value="ALL">Tất cả các lớp</option>` + [...new Set([...appState.classes.map(c=>c.name),...appState.submissions.map(s=>s.className)])].filter(Boolean).map(name=>({name})).map(c => `
         <option value="${escapeHtml(c.name)}" ${c.name === currentVal ? 'selected' : ''}>${escapeHtml(c.name)}</option>
       `).join('');
 
@@ -5314,7 +5423,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
         return `
           <tr class="hover:bg-slate-50 transition">
             <td class="py-3 px-3 text-slate-500 font-mono">${escapeHtml(sub.submittedAt)}</td>
-            <td class="py-3 px-3 font-bold text-slate-900">${escapeHtml(sub.studentName)}</td>
+            <td class="py-3 px-3 font-bold text-slate-900">${escapeHtml(sub.studentName)}${sub.viaLink?'<div class="text-xs text-indigo-700">Qua link · '+escapeHtml(sub.id.slice(0,8).toUpperCase())+'</div>':''}</td>
             <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">${escapeHtml(sub.className)}</span></td>
             <td class="py-3 px-3 text-slate-700">${escapeHtml(exam ? exam.title : sub.examId)}</td>
             <td class="py-3 px-3 text-center">
@@ -5444,6 +5553,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
      * 11. VIEW 5 & 6: SETTINGS, ROLE PERMISSIONS & ACTIVITY LOGS SHEET
      ********************************************************************/
     function renderAdminSettingsAndLogs() {
+      renderMode()
       document.getElementById('settingSchoolName').value = appState.settings.schoolName || '';
       document.getElementById('settingTeacherName').value = appState.settings.teacherName || '';
       document.getElementById('settingTfScoringRule').value = appState.settings.tfScoringRule || 'EQUAL';
@@ -5609,8 +5719,9 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
               <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold text-[10px]">${typeNames[q.type] || q.type}</span>
               <span class="text-[11px] font-bold text-emerald-700">${q.points} điểm</span>
             </div>
-            <div class="font-normal text-slate-900 mt-1">${stem(q.content)}</div>
-            <div class="text-xs whitespace-pre-line">${rich(q.passage)}<br>${(q.statements||q.options||[]).map((v,k)=>'ABCD'[k]+'. '+rich(v)).join('<br>')}</div>
+            <div class="text-xs whitespace-pre-line">${!i||q.passage!==stagedImportQuestions[i-1].passage?rich(q.passage):''}</div>
+            <div class="font-normal text-slate-900 mt-1 whitespace-pre-line">${stem(q.content)}</div>
+            <div class="text-xs whitespace-pre-line">${(q.statements||q.options||[]).map((v,k)=>'ABCD'[k]+'. '+rich(v)).join('<br>')}</div>
           </div>
         </div>
       `).join('');
@@ -5635,7 +5746,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
         if(q.type==='mcq'){
           input.innerHTML='<option value="">Chọn đáp án đúng</option>'+[...'ABCD'].map((k,n)=>'<option value="'+n+'">'+k+'</option>').join('');
           input.value=q.correctAnswer??'';
-          input.onchange=()=>q.correctAnswer=input.value===''?null:Number(input.value);
+          input.onchange=()=>{q.correctAnswer=input.value===''?null:Number(input.value);wordStatus()};
         }else{
           input.placeholder='Đáp án đúng';input.value=(q.correctAnswer||[]).join('|');
           input.oninput=()=>q.correctAnswer=input.value.split('|').map(x=>x.trim()).filter(Boolean);
@@ -6021,7 +6132,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
               ownedListEl.innerHTML = `
                 <div class="text-[11px] font-bold text-emerald-950 mb-1">Các đề thi do ${escapeHtml(editingUser.fullName)} đã tạo &amp; đang nắm toàn quyền (${ownedExams.length} đề):</div>
                 <div class="flex flex-wrap gap-1.5">
-                  ${ownedExams.map(ex => `<span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-900 font-bold text-[11px]">[${escapeHtml(ex.subject)}] ${escapeHtml(ex.title)}</span>`).join('')}
+                  ${ownedExams.map(ex => `<span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-900 font-bold text-[11px]">${ex.status==="CLOSED"?"[NHÁP] ":""}[${escapeHtml(ex.subject)}] ${escapeHtml(ex.title)}</span>`).join('')}
                 </div>
               `;
             } else {
@@ -6210,7 +6321,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
       document.getElementById('mcqOptB').value = opts[1] || (qType === 'listening_tf' ? 'False (F)' : '');
       document.getElementById('mcqOptC').value = opts[2] || '';
       document.getElementById('mcqOptD').value = opts[3] || '';
-      document.getElementById('mcqCorrectSelect').value = q && (q.type === 'mcq' || q.type === 'listening_tf') ? String(q.correctAnswer || 0) : '0';
+      document.getElementById('mcqCorrectSelect').value = q && (q.type === 'mcq' || q.type === 'listening_tf') ? String(q.correctAnswer ?? '') : '0';
 
       const stmts = q && Array.isArray(q.statements) ? q.statements : ['', '', '', ''];
       const tfAns = q && Array.isArray(q.correctAnswer) ? q.correctAnswer : [true, true, false, true];
@@ -6763,11 +6874,13 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
         let username = '';
         let password = '';
         let homeroomTeacher = '';
+        let stt = '';
 
         entries.forEach(([k, val]) => {
           const v = String(val !== undefined && val !== null ? val : '').trim();
           if (!v) return;
           const nk = normalizeHeaderKey(k);
+          if (['stt','sothutu'].includes(nk)) { stt=v; detectedSet.add('STT'); return; }
 
           if (['hovaten', 'hoten', 'tenhocsinh', 'hotenhocsinh', 'fullname', 'hocsinh', 'hoahocsinh', 'tenhs'].some(alias => nk.includes(alias))) {
             fullName = v;
@@ -6824,24 +6937,11 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
         const finalClassName = (className || fallbackClassName || '10A1').trim();
         const clsClean = stripVietnameseAccents(finalClassName).toUpperCase().replace(/[^A-Z0-9]/g, '') || 'LOP';
         const seqNum = results.length + 1;
-        const finalCode = code || `HS${clsClean}-${String(seqNum).padStart(2, '0')}`;
-
-        let finalUsername = (username || buildCleanUsernameFromName(fullName, finalClassName, seqNum)).toLowerCase();
-        let suffix = 1;
-        while (!username && usedUsernames.has(finalUsername)) {
-          suffix++;
-          finalUsername = `${buildCleanUsernameFromName(fullName, finalClassName, seqNum)}${suffix}`;
-        }
-        usedUsernames.add(finalUsername);
-
         results.push({
-          code: finalCode,
+          code, stt,
           fullName,
           className: finalClassName,
-          gender: gender || 'Nam',
-          dob: dob || '01/01/2008',
-          username: finalUsername,
-          password: password,
+          gender,dob,
           homeroomTeacher: homeroomTeacher || document.getElementById('importRosterDefaultTeacherInput')?.value.trim() || ''
         });
       });
@@ -6929,13 +7029,13 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
 
       tbody.innerHTML = stagedRosterStudents.slice(0, 50).map(st => `
         <tr class="hover:bg-slate-50">
-          <td class="py-2 px-2.5 font-mono font-bold text-slate-700">${escapeHtml(st.code)}</td>
+          <td class="py-2 px-2.5 font-mono font-bold text-slate-700">${escapeHtml(st.code||"Tự cấp")}</td>
           <td class="py-2 px-2.5 font-bold text-slate-900">${escapeHtml(st.fullName)}</td>
           <td class="py-2 px-2.5"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold">${escapeHtml(st.className)}</span></td>
           <td class="py-2 px-2.5">${escapeHtml(st.gender)}</td>
           <td class="py-2 px-2.5 font-mono">${escapeHtml(st.dob)}</td>
-          <td class="py-2 px-2.5 font-mono text-indigo-700 font-bold">${escapeHtml(st.username)}</td>
-          <td class="py-2 px-2.5 font-mono text-slate-500">${escapeHtml(st.password)}</td>
+          <td class="py-2 px-2.5 font-mono text-indigo-700 font-bold">Sau khi lưu</td>
+          <td class="py-2 px-2.5 font-mono text-slate-500">Tự cấp / giữ cũ</td>
         </tr>
       `).join('');
     }
@@ -7608,13 +7708,13 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
 
       // IMPORT EXAM & QUESTIONS MODAL (.DOCX / .XLSX / .CSV)
       const importModal = document.getElementById('importExamModal');
-      const closeImportModal = () => { importModal.classList.add('hidden'); importModal.classList.remove('flex'); };
+      const closeImportModal = () => { resetWord();importModal.classList.add('hidden'); importModal.classList.remove('flex'); };
       document.getElementById('btnOpenImportExamModal').addEventListener('click', () => {
         if (!canCurrentUser('canImportExams')) {
           showToast('Tài khoản Giáo viên của bạn chưa được Admin cấp quyền Import đề thi!', 'warning');
           return;
         }
-        stagedImportQuestions = [];
+        resetWord();stagedImportQuestions = [];
         renderStagedImportPreview();
         document.getElementById('importClasses').innerHTML=appState.classes.map(c=>'<label><input type="checkbox" value="'+escapeHtml(c.id)+'"> '+escapeHtml(c.name)+'</label>').join('');
         document.getElementById('importFileInput').value='';
@@ -7625,12 +7725,12 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
       document.getElementById('cancelImportExamModalBtn').addEventListener('click', closeImportModal);
 
       document.getElementById('btnLoadSampleDocxQuestions').addEventListener('click', () => {
-        stagedImportQuestions = getSampleImportQuestions();
+        resetWord();stagedImportQuestions = getSampleImportQuestions();
         renderStagedImportPreview();
         showToast('Đã nạp thành công bộ câu hỏi mẫu (Reading, Listening True/False, Nghe điền từ & Viết lại câu)!');
       });
       const loadTemplate=science=>{
-        stagedImportQuestions=parseExcelRowsToQuestions(sampleRows(science));
+        resetWord();stagedImportQuestions=parseExcelRowsToQuestions(sampleRows(science));
         document.getElementById('importNewExamSubject').value=science?'KHTN':'Tiếng Anh';
         document.getElementById('importNewExamTitle').value=science?'KHTN – Chất và phân tử':'Tiếng Anh – Từ đồng nghĩa và trái nghĩa';
         renderStagedImportPreview();
@@ -7714,12 +7814,10 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
           document.getElementById('importNewExamSubject').value = 'Tiếng Anh 12';
         }
 
-        stagedImportQuestions=[];renderStagedImportPreview();
+        resetWord();stagedImportQuestions=[];renderStagedImportPreview();
         try{
-          if(ext==='docx'){
-            const result=await window.mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()},{styleMap:['u => u']});
-            const body=new DOMParser().parseFromString(result.value,'text/html').body;
-            stagedImportQuestions=parseAdaptiveDocxText(formattedText(body));
+          if(ext==='docx'||e.target.files.length>1){
+            await readWordFiles(Array.from(e.target.files));return
           }else if(['xlsx','xls','csv'].includes(ext)){
             const wb=window.XLSX.read(await file.arrayBuffer(),{type:'array',codepage:65001});
             stagedImportQuestions=parseExcelRowsToQuestions(window.XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:'',raw:false}));
@@ -7734,6 +7832,11 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
       document.getElementById('btnConfirmImportQuestions').addEventListener('click', () => {
         if (stagedImportQuestions.length === 0) {
           return showToast('Hãy nạp đề trước khi xác nhận.','warning');
+        }
+        if(selectedWord>=0){
+          const d=versions[selectedWord]
+          if(d.warnings.length)return showToast(d.warnings[0],'warning')
+          if(d.items.some(q=>q.correctAnswer==null))return saveWordDrafts([d])
         }
         if(stagedImportQuestions.some(q=>q.correctAnswer===null || (q.type==='short_answer'&&!q.correctAnswer.length))) return showToast('Điền đủ đáp án trong phần xem trước.','warning');
         const mode = document.getElementById('importTargetModeSelect').value;
@@ -7849,7 +7952,8 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
                 document.getElementById('mcqOptC').value.trim() || 'Đáp án C',
                 document.getElementById('mcqOptD').value.trim() || 'Đáp án D'
               ];
-          payload.correctAnswer = Number(document.getElementById('mcqCorrectSelect').value) || 0;
+          if(!el('mcqCorrectSelect').value)return showToast('Chọn đáp án đúng.','warning');
+          payload.correctAnswer = Number(el('mcqCorrectSelect').value);
         } else if (type === 'tf_group') {
           payload.statements = [
             document.getElementById('tfStmt0').value.trim() || 'Mệnh đề a',
@@ -8193,6 +8297,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
           return {
             STT: idx + 1,
             MaBaiNop: s.id,
+            HinhThuc: s.viaLink?"Qua link":"Tài khoản",
             ThoiGianNop: s.submittedAt,
             HoVaTenHocSinh: s.studentName,
             Lop: s.className,
@@ -8210,9 +8315,9 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
       });
 
       document.getElementById('btnExportScoresCsv').addEventListener('click', () => {
-        const headers = ['MaBaiNop', 'ThoiGian', 'HocSinh', 'Lop', 'MaDe', 'SoLanRoiManHinh', 'DiemKhachQuan', 'DiemTuLuan', 'TongDiemThang10'];
+        const headers = ['MaBaiNop', 'HinhThuc', 'ThoiGian', 'HocSinh', 'Lop', 'MaDe', 'SoLanRoiManHinh', 'DiemKhachQuan', 'DiemTuLuan', 'TongDiemThang10'];
         const rows = appState.submissions.map(s => [
-          s.id, s.submittedAt, `"${s.studentName}"`, `"${s.className}"`, s.examId, s.tabSwitchCount || 0, s.objectiveScore, s.autoEssayScore, s.score10
+          s.id, s.viaLink?"Qua link":"Tài khoản", s.submittedAt, `"${s.studentName}"`, `"${s.className}"`, s.examId, s.tabSwitchCount || 0, s.objectiveScore, s.autoEssayScore, s.score10
         ]);
         const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
         const link = document.createElement('a');
@@ -8441,89 +8546,27 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
         }
       });
 
-      document.getElementById('btnConfirmImportRoster').addEventListener('click', () => {
-        if (stagedRosterStudents.length === 0) {
-          showToast('Vui lòng chọn file danh sách lớp hoặc nhấn "Nạp thử DS Lớp Mẫu" trước khi xác nhận!', 'warning');
-          return;
-        }
-        let createdClassesCount = 0;
-        let addedStudentsCount = 0;
-        let updatedStudentsCount = 0;
-
-        const seenCodes=new Set(),seenLogins=new Set()
-        for(const item of stagedRosterStudents){
-          const matches=appState.users.filter(u=>u.username.toLowerCase()===item.username.toLowerCase() || (item.code && u.code===item.code))
-          if(matches.length>1||matches.some(u=>u.role!=='student')||seenCodes.has(item.code))return showToast('Trùng mã hoặc tài khoản: '+item.code,'error')
-          if(seenLogins.has(item.username)||matches.some(u=>u.username.toLowerCase()!==item.username.toLowerCase()))return showToast('Kiểm tra tên đăng nhập trùng hoặc khác với mã HS: '+item.code,'error')
-          seenLogins.add(item.username)
-          seenCodes.add(item.code)
-          if(!matches.length&&!item.password)return showToast('Cần cột MatKhau cho tài khoản mới: '+item.username,'error')
-        }
-        stagedRosterStudents.forEach(item => {
-          // 1. Tìm hoặc tự động tạo Lớp học mới nếu chưa có
-          let clsObj = appState.classes.find(c => c.name.toLowerCase() === item.className.toLowerCase());
-          if (!clsObj) {
-            const cleanClsId = 'CLS_' + stripVietnameseAccents(item.className).toUpperCase().replace(/[^A-Z0-9]/g, '') + '_' + Date.now().toString().slice(-3);
-            clsObj = {
-              id: cleanClsId,
-              name: item.className,
-              homeroomTeacher: item.homeroomTeacher || currentUser.fullName || appState.settings.teacherName || 'Giáo viên Chủ nhiệm',
-              studentCount: 0
-            };
-            appState.classes.push(clsObj);
-            createdClassesCount++;
-          }
-
-          // 3. Kiểm tra nếu học sinh đã tồn tại (theo username hoặc mã HS) thì cập nhật, ngược lại thêm mới
-          const existingSt = appState.users.find(u =>
-            u.role === 'student' &&
-            (u.username.toLowerCase() === item.username.toLowerCase() || (item.code && u.code === item.code))
-          );
-
-          if (existingSt) {
-            Object.assign(existingSt, {
-              fullName: item.fullName,
-              code: item.code,
-              classId: clsObj.id,
-              classIds: [clsObj.id],
-              className: clsObj.name,
-              gender: item.gender,
-              dob: item.dob,
-              password: item.password || existingSt.password
-            });
-            updatedStudentsCount++;
-          } else {
-            appState.users.push({
-              id: 'USR_IMP_' + Date.now() + '_' + addedStudentsCount,
-              code: item.code,
-              username: item.username,
-              password: item.password,
-              fullName: item.fullName,
-              role: 'student',
-              classId: clsObj.id,
-              classIds: [clsObj.id],
-              className: clsObj.name,
-              gender: item.gender || 'Nam',
-              dob: item.dob || '01/01/2008',
-              status: 'ACTIVE',
-              allowedExams: []
-            });
-            addedStudentsCount++;
-          }
-        });
-
-        // Cập nhật lại sĩ số từng lớp
-        appState.classes.forEach(c => {
-          c.studentCount = appState.users.filter(u => u.role === 'student' && u.classId === c.id).length;
-        });
-
-        persistUsersAndClassesToGoogleSheets();
-        syncSignupClassSelectWithClasses();
-        recordActivityLog('IMPORT_ROSTER', `Import danh sách lớp thành công: Thêm ${addedStudentsCount} HS, cập nhật ${updatedStudentsCount} HS, tạo mới ${createdClassesCount} lớp`);
-        closeImportRosterModal();
-        renderAll();
-        showToast(`Đã Import thành công ${addedStudentsCount + updatedStudentsCount} học sinh (${createdClassesCount} lớp mới) và đồng bộ máy chủ!`);
-      });
+      el('btnConfirmImportRoster').onclick=async()=>{
+        if(!stagedRosterStudents.length)return showToast('Chọn tệp danh sách trước khi nhập.','warning')
+        if(!window.XLSX)return showToast('Chưa tải xong thư viện Excel. Vui lòng thử lại.','warning')
+        if(saving||dirty){await persist();if(saving||dirty)return showToast('Đợi lưu xong rồi thử lại.','warning')}
+        const btn=el('btnConfirmImportRoster'),label=btn.textContent
+        btn.disabled=true;btn.textContent='Đang cấp tài khoản…'
+        try{
+          const data=await rpc('roster',{rows:stagedRosterStudents})
+          rpc('ackRoster').catch(failed)
+          const rows=data.issued, box=el('issuedBox')
+          el('issuedInfo').textContent=rows.length+' học sinh • '+rows.filter(r=>r['Mật khẩu']).length+' mật khẩu mới. Tài khoản cũ giữ mật khẩu và quyền hiện tại.'
+          el('getIssued').onclick=()=>exportDataToExcelFile(rows,'Tai khoan','Tai_khoan_hoc_sinh.xlsx')
+          el('closeIssued').onclick=()=>box.close()
+          box.oncancel=e=>e.preventDefault()
+          box.onclose=()=>{el('getIssued').onclick=null;rows.length=0}
+          closeImportRosterModal()
+          box.showModal()
+          loadData(data);syncSignupClassSelectWithClasses();renderAll()
+        }catch(e){failed(e)}
+        finally{btn.disabled=false;btn.textContent=label}
+      }
 
       const allModalIds = [
         'importRosterModal',
@@ -8591,7 +8634,7 @@ body.in-exam #activeExamWorkspace>div:first-child,body.in-exam #singleQuestionNa
       setupEditor();
       el('refreshCatalog').onclick=refreshData
       el('reloadScores').onclick=refreshData
-      openSpotlightAuthStage('LOGIN')
+      initLinks()
       ready()
     });
   </script>

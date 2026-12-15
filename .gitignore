@@ -3,3 +3,4 @@ __pycache__/
 *.sqlite*
 .streamlit/secrets.toml
 .env
+Tai_khoan_hoc_sinh*.xlsx

@@ -21,6 +21,17 @@ window.addEventListener('message',e=>{
   const {initial:init,reply}=e.data.args
   if(!initial){
     initial=init
+    if(init.invite)enterGate(init.invite)
+    else {
+      // No spreadsheet, Word or QR libraries on the direct exam route.
+      for(const src of ['qr.js','roster.js','xlsx.full.min.js','mammoth.browser.min.js']){
+        const script=document.createElement('script')
+        script.src=src
+        document.head.append(script)
+      }
+      openSpotlightAuthStage('LOGIN')
+    }
+    el('curtain').hidden=true
     appState.classes=init.classes
     Object.assign(appState.settings,init.settings)
     syncSignupClassSelectWithClasses()
@@ -156,6 +167,7 @@ function completeExam(sub){
  el('submitConfirmModal').classList.add('hidden')
  el('submitConfirmModal').classList.remove('flex')
  activeExamSession=null;document.body.classList.remove('in-exam')
+ if(initial.invite){showReceipt(sub);return}
  recordActivityLog('SUBMIT_EXAM',currentUser.fullName+' đã nộp '+a.exam.title+' · '+sub.score10+'/10')
  appState.submissions=[sub,...appState.submissions.filter(x=>x.id!==sub.id)]
  renderAll();openSubmissionDetailModal(sub.id)

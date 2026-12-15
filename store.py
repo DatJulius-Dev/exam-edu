@@ -12,7 +12,11 @@ def attempt_items(exam):
     out = []
     for source in exam["items"]:
         q = source.copy()
-        if q["type"] == "mcq" and len(q.get("options", [])) == 4:
+        if (
+            q["type"] == "mcq"
+            and q.get("correctAnswer") is not None
+            and len(q.get("options", [])) == 4
+        ):
             order = list(range(4))
             while order == list(range(4)):
                 rng.shuffle(order)
@@ -192,7 +196,7 @@ class Store:
             put(
                 "config",
                 "school",
-                dict(title="Trường THPT Tân Trụ", review=True, retake=True),
+                dict(title="Trường THPT Tân Trụ", review=True, retake=False),
             )
             if not demo:
                 return
@@ -231,7 +235,7 @@ class Store:
                 e.update(owner="giaovien", open=True)
                 put("exam", e["id"], e)
 
-    def start(self, login, eid):
+    def start(self, login, eid, device=None):
         k = login + ":" + eid
         with self.tx() as (_, get, put):
             u = get("user", login)
@@ -239,7 +243,14 @@ class Store:
             if not e or not allowed(e, u):
                 raise ValueError("Đề chưa mở hoặc bạn chưa được giao đề.")
             a = get("attempt", k)
+            if a and a.get("guest"):
+                raise ValueError("Học sinh đã có lượt làm qua link.")
             if a and not a.get("end"):
+                if a.get("device") and a["device"] != device:
+                    raise ValueError("Bài đang mở ở trình duyệt khác.")
+                if device and not a.get("device"):
+                    a["device"] = device
+                    put("attempt", k, a)
                 return k
             if a:
                 if not get("config", "school")["retake"]:
@@ -251,6 +262,7 @@ class Store:
                 k,
                 dict(
                     nonce=uid(),
+                    device=device,
                     rules=(get("config", "ui") or {}).get("settings", {}),
                     login=login,
                     name=u["name"],
